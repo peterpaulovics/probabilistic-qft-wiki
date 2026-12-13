@@ -61,7 +61,11 @@ async function readBody(req) {
 }
 
 async function remote(url,options) {
-  return fetch(url,{...options,redirect:"error",signal:AbortSignal.timeout(8000)});
+  // This project's compatibility date predates fetch_redirect_error.
+  // Never send GitHub credentials on a second hop. Reject redirects here.
+  const response = await fetch(url,{...options,redirect:"manual",signal:AbortSignal.timeout(8000)});
+  check(response.status < 300 || response.status >= 400,503,issue("the GitHub API address"));
+  return response;
 }
 
 async function authenticate(envelope,route) {

@@ -26,6 +26,7 @@ async function setup() {
   const editor=await tab.get();
   const calls={writes:[],db,editor,tab,allowed:[editor.id]};
   global.fetch=async (url,options)=>{
+    assert.equal(options.redirect,"manual");
     const u=new URL(url);
     const path=u.pathname;
     const json=data=>Response.json(data);
@@ -170,6 +171,7 @@ test("rate limits apply to approved editors",async()=>{
 });
 test("setup failures are distinct without exposing credentials or upstream messages",async()=>{
   for (const [field,status,expected] of [
+    ["installStatus",302,/GitHub API address/],
     ["installStatus",401,/App ID and key/],
     ["installStatus",404,/installation/],
     ["tokenStatus",422,/Contents write permission/]
