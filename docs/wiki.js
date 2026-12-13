@@ -5,10 +5,11 @@ const outline = $("#outline"), query = $("#query"), dialog = $("dialog"), form =
 const narrow = matchMedia("(max-width:820px)");
 const draftKey = "probabilistic-qft-wiki:draft:v1";
 let base = "", original = "", user, displayName, active, headings = [];
-let editing = false, busy = false, timer;
+let editing = false, busy = false, timer, articleText;
 
 function read(text, snapshot = false) {
   typeset(paper, text);
+  articleText = text;
   $("#snapshot").hidden = !snapshot;
   // Keep the download in sync with the rendered article, even after a save.
   const markdown = $("#markdown");
@@ -352,7 +353,13 @@ const markdownTypes = new Set([
   "application/vnd.github.raw", "application/vnd.github.raw+json"
 ]);
 
-async function openReader() {
+function readerIdle() {
+  return !editing && !busy && !dialog.open && !$("#edit").disabled && !query.value;
+}
+
+async function openReader(revisit = false) {
+  if (revisit && !readerIdle()) return;
+  const previous = $("#markdown").href;
   // Read main directly. A fresh query avoids reusing a cached branch URL after a save.
   // The editor still uses the signed Worker API for revision checks and writes.
   const repo = "peterpaulovics/probabilistic-qft-wiki";
@@ -363,6 +370,8 @@ async function openReader() {
     {url:"wiki.md",snapshot:true}
   ];
   for (const {url,headers,snapshot} of sources) {
+    // On a return visit, keep the visible revision if GitHub is unavailable.
+    if (revisit && snapshot) return;
     try {
       const response = await fetch(url,{
         headers, cache:"no-store", credentials:"omit", redirect:"error", signal:AbortSignal.timeout(4500)
@@ -371,11 +380,18 @@ async function openReader() {
       if (response.status !== 200 || !markdownTypes.has(type)) continue;
       const text = await response.text();
       if (!text.trim() || text.includes("\0")) continue;
+      if (revisit) {
+        // Editing or publishing may have started while the request was in flight.
+        if (!readerIdle() || $("#markdown").href !== previous) return;
+        if (articleText === text) { $("#snapshot").hidden = true; return; }
+      }
       read(text,snapshot);
     } catch { continue; }
-    try { if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView(); } catch {}
+    try { if (!revisit && location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView(); } catch {}
     return;
   }
   paper.innerHTML = 'Could not load the wiki. <a href="https://github.com/peterpaulovics/probabilistic-qft-wiki/blob/main/docs/wiki.md">Read the article on GitHub</a>.';
 }
+// Back/forward navigation can restore a whole tab without running startup again.
+window.addEventListener("pageshow",event => { if (event.persisted) return openReader(true); });
 openReader();

@@ -10,7 +10,7 @@ const api = "https://api.github.com/repos/peterpaulovics/probabilistic-qft-wiki/
 
 // Execute the real browser startup code with a small DOM and controlled responses.
 async function reader(t, ...responses) {
-  const elements = new Map(), requests = [];
+  const elements = new Map(), requests = [], listeners = {};
   function element(selector) {
     if (!elements.has(selector)) elements.set(selector,{
       children:[], hidden:true, disabled:true, querySelectorAll:()=>[], replaceChildren(){}
@@ -19,7 +19,7 @@ async function reader(t, ...responses) {
   }
   const context = vm.createContext({
     Blob, URL, AbortSignal,
-    window:{addEventListener(){}}, location:{hash:""}, matchMedia:()=>({matches:false}),
+    window:{addEventListener(type,fn){ listeners[type]=fn; }}, location:{hash:""}, matchMedia:()=>({matches:false}),
     document:{querySelector:element}, typeset(target,content){ target.rendered=content; },
     async fetch(url,options) {
       requests.push({url,options});
@@ -31,7 +31,8 @@ async function reader(t, ...responses) {
   await vm.runInContext(script,context);
   const link = element("#markdown");
   t.after(()=>{ if (link.href) URL.revokeObjectURL(link.href); });
-  return {requests,link,paper:element("#paper"),notice:element("#snapshot"),edit:element("#edit"),context};
+  const revisit = () => listeners.pageshow({persisted:true});
+  return {requests,link,paper:element("#paper"),notice:element("#snapshot"),edit:element("#edit"),context,revisit};
 }
 
 test("the public page reads main from GitHub with no credentials and downloads the rendered revision",async t=>{
@@ -91,4 +92,29 @@ test("the security policy allows only the intended GitHub file paths for reading
   const sources = html.match(/connect-src ([^;]+)/)[1].split(" ");
   assert.deepEqual(sources.filter(s=>s.includes("github")), [raw,api]);
   assert.match(html,/script-src 'self';/);
+});
+
+test("returning to a cached tab refreshes the article and keeps it if both GitHub requests fail",async t=>{
+  const view = await reader(t,new Response("# Old"),new Response("# New"),
+    new Error("offline"),new Error("offline"),new Response("# Stale snapshot"));
+  await view.revisit();
+  assert.equal(view.paper.rendered,"# New");
+  await view.revisit();
+  assert.equal(view.paper.rendered,"# New");
+  assert.equal(view.requests.length,4);
+});
+
+test("a restored reader never overwrites an open draft or a newer publication",async t=>{
+  let release;
+  const pending = new Promise(resolve=>{ release=resolve; });
+  const view = await reader(t,new Response("# First"),pending);
+  const refreshing = view.revisit();
+  vm.runInContext('editing = true; source.value = "My draft"',view.context);
+  await view.revisit();
+  assert.equal(view.requests.length,2);
+  assert.equal(vm.runInContext("source.value",view.context),"My draft");
+  vm.runInContext('read("# Just saved"); editing = false',view.context);
+  release(new Response("# Older"));
+  await refreshing;
+  assert.equal(view.paper.rendered,"# Just saved");
 });
