@@ -1,9 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-  <title>Normal distribution with the central probability shaded</title>
-  <!-- Mean 20, standard deviation 6. Shade the interval within one standard deviation. -->
-  <path fill="#50b9a6" d="M14 17.23 C15 14.6 16 11.97 17 10.06 S 19 7 20 7 S 22 8.14 23 10.06 S 25 14.6 26 17.23 V33 H14 Z"/>
-  <g fill="none" stroke="#096a61" stroke-linecap="round">
-    <path stroke-width="2.8" d="M2 32.71 C3 32.57 4 32.33 5 31.86 S 7 30.65 8 29.48 S 10 26.67 11 24.56 S 13 19.86 14 17.23 S 16 11.97 17 10.06 S 19 7 20 7 S 22 8.14 23 10.06 S 25 14.6 26 17.23 S 28 22.45 29 24.56 S 31 28.31 32 29.48 S 34 31.38 35 31.86 S 37 32.57 38 32.71"/>
-    <path stroke-width="2.4" d="M2 33 H38"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Ising model on a 3 by 3 square lattice</title>
+  <desc>Teal arrows show up spins and orange arrows show down spins. Bonds connect nearest neighbours.</desc>
+  <path stroke="#aac9c6" stroke-width="2.3" d="M8 8H40V40H8ZM8 24H40M24 8V40"/>
+  <g stroke="#086c63" stroke-width="3.4">
+    <path d="M8 14V2M3.5 6.4 8 2l4.5 4.4"/>
+    <path d="M24 14V2M19.5 6.4 24 2l4.5 4.4"/>
+    <path d="M8 30V18M3.5 22.4 8 18l4.5 4.4"/>
+    <path d="M8 46V34M3.5 38.4 8 34l4.5 4.4"/>
+    <path d="M24 46V34M19.5 38.4 24 34l4.5 4.4"/>
+  </g>
+  <g stroke="#d25c3e" stroke-width="3.4">
+    <path d="M40 2V14M35.5 9.6 40 14l4.5-4.4"/>
+    <path d="M24 18V30M19.5 25.6 24 30l4.5-4.4"/>
+    <path d="M40 18V30M35.5 25.6 40 30l4.5-4.4"/>
+    <path d="M40 34V46M35.5 41.6 40 46l4.5-4.4"/>
   </g>
 </svg>
