@@ -35,10 +35,12 @@ async function setup() {
         if(path===base+"/installation"){
           const [a,b,c]=options.headers.Authorization.slice(7).split(".");
           assert.ok(verify("sha256",Buffer.from(a+"."+b),publicKey,Buffer.from(c,"base64url")));
+          if (calls.installStatus) return new Response("sensitive details",{status:calls.installStatus});
           return json({id:42});
         }
         if(path==="/app/installations/42/access_tokens"){
           assert.deepEqual(JSON.parse(options.body),{repository_ids:[1495289844],permissions:{contents:"write"}});
+          if (calls.tokenStatus) return new Response("sensitive details",{status:calls.tokenStatus});
           return json({token:"installed",expires_at:new Date(Date.now()+3600000).toISOString()});
         }
         if(path===base+"/contents/docs/editors.txt"){
@@ -165,4 +167,28 @@ test("rate limits apply to approved editors",async()=>{
   for(let n=0;n<15;n++) await t.send("save",edit);
   await t.send("save",edit,429);
   assert.equal(t.writes.length,15);
+});
+test("setup failures are distinct without exposing credentials or upstream messages",async()=>{
+  for (const [field,status,expected] of [
+    ["installStatus",401,/App ID and key/],
+    ["installStatus",404,/installation/],
+    ["tokenStatus",422,/Contents write permission/]
+  ]) {
+    const t=await setup();
+    t[field]=status;
+    const {error}=await t.send("read",{},503);
+    assert.match(error,expected);
+    assert.doesNotMatch(error,/sensitive details|PRIVATE KEY/);
+    assert.equal(t.writes.length,0);
+  }
+  const t=await setup();
+  const pem=env.GITHUB_PRIVATE_KEY;
+  try {
+    env.GITHUB_PRIVATE_KEY="invalid-example";
+    const {error}=await t.send("read",{},503);
+    assert.match(error,/private key format/);
+    assert.doesNotMatch(error,/invalid-example/);
+    env.GITHUB_PRIVATE_KEY="";
+    assert.match((await t.send("read",{},503)).error,/secrets/);
+  } finally { env.GITHUB_PRIVATE_KEY=pem; }
 });

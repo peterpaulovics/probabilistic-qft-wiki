@@ -24,6 +24,8 @@ function check(condition, status=400, message="Invalid request.") {
 }
 
 const unavailable = "Editing is unavailable. Please try again later.";
+// Only disclose fixed setup stages. Never echo headers, credentials, or upstream bodies.
+const issue = stage => "Publishing unavailable. Ask the maintainer to check " + stage + ".";
 const denied = "This browser has no current editor approval.";
 const conflict = "The page changed while you were editing.";
 
@@ -33,12 +35,13 @@ export default {
     if (req.method === "OPTIONS") return new Response(null,{status:204,headers:cors});
     if (req.method !== "POST" || req.headers.get("Content-Type") !== "application/json")
       return reply({error:"Expected a JSON POST."},400);
-    if (!["GITHUB_APP_ID","GITHUB_PRIVATE_KEY","ACCESS"].every(k => env[k]))
-      return reply({error:unavailable},503);
+    if (!env.ACCESS) return reply({error:issue("the storage binding")},503);
+    if (!env.GITHUB_APP_ID || !env.GITHUB_PRIVATE_KEY)
+      return reply({error:issue("the Worker's GitHub App secrets")},503);
     try {
       // One shared object for this small wiki. No user-controlled object IDs.
       return await env.ACCESS.get(env.ACCESS.idFromName("catalogue")).fetch(req);
-    } catch { return reply({error:unavailable},503); }
+    } catch { return reply({error:issue("the publisher storage connection")},503); }
   }
 };
 
@@ -91,15 +94,24 @@ async function github(path,token,method="GET",data) {
     body:data ? JSON.stringify(data) : undefined
   });
   if (method === "PUT" && [409,422].includes(r.status)) throw new Problem(409,conflict);
-  check(r.ok,503,unavailable);
+  if (!r.ok) {
+    if (r.status === 401) throw new Problem(503,issue("the GitHub App ID and key"));
+    if (path === repo + "/installation" && r.status === 404)
+      throw new Problem(503,issue("the GitHub App installation on this repository"));
+    if (path.endsWith("/access_tokens") && [403,422].includes(r.status))
+      throw new Problem(503,issue("the GitHub App's Contents write permission"));
+    if (method === "PUT" && r.status === 403)
+      throw new Problem(503,issue("the repository's write permissions and branch rules"));
+    throw new Problem(503,issue("the GitHub connection (HTTP " + r.status + ")"));
+  }
   return r.json();
 }
 
 function jwt(env) {
   const now = Math.floor(Date.now()/1000);
   const encode = obj => Buffer.from(JSON.stringify(obj)).toString("base64url");
-  const body = encode({alg:"RS256",typ:"JWT"}) + "." + encode({iat:now-60,exp:now+480,iss:env.GITHUB_APP_ID});
-  return body + "." + sign("RSA-SHA256",Buffer.from(body),env.GITHUB_PRIVATE_KEY.replaceAll("\\n","\n")).toString("base64url");
+  const body = encode({alg:"RS256",typ:"JWT"}) + "." + encode({iat:now-60,exp:now+480,iss:String(env.GITHUB_APP_ID).trim()});
+  return body + "." + sign("RSA-SHA256",Buffer.from(body),env.GITHUB_PRIVATE_KEY.trim().replaceAll("\\n","\n") + "\n").toString("base64url");
 }
 
 export class WikiAccess {
@@ -121,7 +133,9 @@ export class WikiAccess {
   }
   async token() {
     if (!this.gh || this.gh.until < Date.now()) {
-      const app = jwt(this.env);
+      let app;
+      try { app = jwt(this.env); }
+      catch { throw new Problem(503,issue("the GitHub App private key format")); }
       const installation = await github(repo + "/installation",app);
       check(Number.isSafeInteger(installation.id),503,unavailable);
       const data = await github("/app/installations/" + installation.id + "/access_tokens",app,"POST",
@@ -132,6 +146,7 @@ export class WikiAccess {
     return this.gh.value;
   }
   async fetch(req) {
+    let stage = "the publisher storage";
     try {
       const path = new URL(req.url).pathname;
       check(["/read","/save"].includes(path),404,"Unknown endpoint.");
@@ -139,6 +154,7 @@ export class WikiAccess {
       this.db.exec("DELETE FROM auth WHERE expires <= ?",Date.now());
       if (!await this.storage.getAlarm()) await this.storage.setAlarm(Date.now()+10*minute);
       this.limit("ip:"+hash(ip),80,5*minute);
+      stage = "request verification";
       const {id,nonce,data:b} = await authenticate(await readBody(req),path.slice(1));
       const once = id + ":" + nonce;
       check(!this.row(once),403,"Request already used.");
@@ -149,12 +165,15 @@ export class WikiAccess {
         check(typeof b.sha === "string" && /^[a-f0-9]{40}$/.test(b.sha));
         this.limit("writes:"+id,15,5*minute);
       }
+      stage = "the GitHub App connection";
       const token = await this.token();
       // Require an explicit, current approval in the maintainer-controlled file.
       // Never use a list from the browser, Pages cache, or a previous session.
+      stage = "the editor approval list";
       const list = await github(approvals,token);
       check(list.encoding === "base64" && list.type === "file" && typeof list.content === "string",503,unavailable);
       check(Buffer.from(list.content,"base64").toString("utf8").split(/\r?\n/).some(line=>line.trim()===id),403,denied);
+      stage = "the wiki file on GitHub";
       if (path === "/read") {
         const current = await github(file + "?ref=main",token);
         check(current.encoding === "base64" && current.type === "file",503,unavailable);
@@ -170,7 +189,7 @@ export class WikiAccess {
       });
       return reply({sha:result.content.sha});
     } catch (e) {
-      return e instanceof Problem ? reply({error:e.message},e.status) : reply({error:unavailable},503);
+      return e instanceof Problem ? reply({error:e.message},e.status) : reply({error:issue(stage)},503);
     }
   }
 }
