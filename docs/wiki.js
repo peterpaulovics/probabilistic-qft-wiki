@@ -4,7 +4,7 @@ const paper = $("#paper"), source = $("#source"), preview = $("#preview"), nav =
 const outline = $("#outline"), query = $("#query"), dialog = $("dialog"), form = $("form");
 const narrow = matchMedia("(max-width:820px)");
 const draftKey = "probabilistic-qft-wiki:draft:v1";
-let base = "", original = "", user, active, headings = [];
+let base = "", original = "", user, displayName, active, headings = [];
 let editing = false, busy = false, timer;
 
 function read(text) {
@@ -107,7 +107,7 @@ window.addEventListener("keydown", e => {
 async function api(route, body = {}) {
   if (!EDIT_API) throw Error("Publishing is not connected yet. Your draft is saved locally.");
   const signingKey = await identity.get();
-  if (signingKey.id !== user) throw Error("Please reopen the editor in your approved browser.");
+  if (signingKey.id !== user) throw Error("Your browser key changed. Reopen the editor to continue.");
   const signed = await signingKey.sign(route,body);
   const r = await fetch(EDIT_API + "/" + route,{
     method:"POST", headers:{"Content-Type":"application/json"},
@@ -117,12 +117,14 @@ async function api(route, body = {}) {
   if (!r.ok) {
     const error = Error(result.error || "Please try again.");
     error.status = r.status;
+    error.code = result.code;
     throw error;
   }
   return result;
 }
 
 function dismiss() {
+  $("#prompt").replaceChildren();
   dialog.close();
 }
 dialog.oncancel = e => { e.preventDefault(); if (!busy) dismiss(); };
@@ -154,50 +156,47 @@ function modal(title,html,label,action,alt,other) {
   dialog.querySelector("input")?.focus();
 }
 
-function requestAccess() {
-  const message = "I’m requesting editor access to the Probabilistic QFT Wiki for my own browser. My verification code is:\n" + user;
-  modal("Verify once with Zulip",
-    '<p>Copy your request and send it directly to the wiki maintainer in <a href="https://probabilistic-qft.zulipchat.com/" rel="noopener" target="_blank">Probabilistic QFT Zulip</a> from your own account.</p>' +
-    '<textarea id="verification" aria-label="Your request" rows="6" readonly></textarea>' +
-    '<p>Only send the code shown here on your own device. After approval, use this browser to edit without signing in again.</p>' +
-    (EDIT_API ? '' : '<p class="notice">You can request access now. Publishing is still being set up.</p>'),
-    "Copy request",async () => {
-      try {
-        await navigator.clipboard.writeText(message);
-        $("#submit").textContent = "Copied";
-      } catch {
-        $("#verification").select();
-        $("#error").textContent = "Copy the selected request with Ctrl+C or ⌘C.";
+function requestAccess({setupError,summary} = {}) {
+  const hint = editing ? "Your draft is still open. Enter the current passcode to continue." :
+    'Use the shared wiki passcode from <a href="https://probabilistic-qft.zulipchat.com/" rel="noopener" target="_blank">Probabilistic QFT Zulip</a>.';
+  modal("Edit the wiki",
+    '<p>' + hint + '</p>' +
+    '<label for="editorName">Display name</label>' +
+    '<input id="editorName" autocomplete="nickname" required maxlength="60" placeholder="Name or pseudonym">' +
+    '<label for="passcode">Wiki passcode</label>' +
+    '<input id="passcode" type="password" autocomplete="off" required placeholder="Paste the code from Zulip">' +
+    '<p class="notice">Your name will appear in public GitHub history. This browser stays signed in until you sign out or the code changes.</p>',
+    setupError ? "Close" : (editing ? "Continue" : "Open editor"),async () => {
+      if (setupError) return dismiss();
+      const name = $("#editorName").value.trim();
+      const passcode = $("#passcode").value.trim();
+      $("#passcode").value = "";
+      if (!name || !passcode) throw Error("Enter both a display name and the wiki passcode.");
+      let result;
+      try { result = await api("unlock",{name,passcode}); }
+      catch (err) {
+        $("#passcode").focus();
+        throw err;
       }
-    },"Check approval",() => { dismiss(); openDocument(); });
-  $("#verification").value = message;
-}
-async function documentForEditor() {
-  if (EDIT_API) return api("read");
-  // Allow approved browsers to draft while the independent publisher is offline.
-  // This public list has no authority to write to GitHub.
-  const list = await fetch("editors.txt",{cache:"no-store"});
-  if (!list.ok) throw Error("Could not check the list of approved editors.");
-  if (!(await list.text()).split(/\r?\n/).some(line=>line.trim()===user)) {
-    const error = Error("Waiting for approval.");
-    error.status = 403;
-    throw error;
-  }
-  const r = await fetch("wiki.md",{cache:"no-store"});
-  if (!r.ok) throw Error("Could not read the latest catalogue.");
-  const text = await r.text();
-  const bytes = new TextEncoder();
-  const git = "blob " + bytes.encode(text).length + "\0" + text;
-  const sha = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-1",bytes.encode(git))),
-    i=>i.toString(16).padStart(2,"0")).join("");
-  return {text,sha};
+      displayName = result.name;
+      if (editing) return save(summary);
+      dismiss();
+      await openDocument();
+    });
+  $("#editorName").value = displayName || "";
+  if (setupError) {
+    $("#editorName").disabled = $("#passcode").disabled = true;
+    $("#error").textContent = setupError;
+    $("#submit").focus();
+  } else if (displayName) $("#passcode").focus();
 }
 $("#edit").onclick = openDocument;
 async function openDocument() {
   $("#edit").disabled = true;
   try {
     user = (await identity.get()).id;
-    const latest = await documentForEditor();
+    const latest = await api("read");
+    displayName = latest.name;
     read(latest.text);
     original = latest.text;
     base = latest.sha;
@@ -212,7 +211,8 @@ async function openDocument() {
       },"Discard",() => { removeDraft(); dismiss(); });
     }
   } catch(e) {
-    if (e.status === 403 && !editing) return requestAccess();
+    if (e.status === 401) return requestAccess();
+    if (e.code === "passcode_missing") return requestAccess({setupError:e.message});
     modal("Couldn’t open the editor","", "Close",dismiss);
     $("#error").textContent = e.message;
   } finally { $("#edit").disabled = false; }
@@ -225,7 +225,7 @@ function setEditing(on) {
   for (const el of [$("#editor"),$("#publish"),$("#closeEdit")]) el.hidden = !on;
   if (on) {
     view(narrow.matches ? "write" : "split");
-    $("#status").textContent = EDIT_API ? "Verified browser" : "Verified · Local drafts only";
+    $("#status").textContent = "Editing as " + displayName;
     $("#publish").disabled = source.value === original;
     updatePreview();
     source.scrollTop = preview.scrollTop = 0;
@@ -297,16 +297,14 @@ function conflict(latest,oldText = source.value) {
   });
 }
 
-function save() {
-  if (!EDIT_API) {
-    modal("Publishing is not connected","<p>Keep this draft in your browser or download a copy. Once publishing is enabled, reopen the editor to resume.</p>","Keep editing",dismiss,"Download draft",()=>download(source.value));
-    return;
-  }
-  modal("Save to the wiki",'<p>Your changes, editor fingerprint prefix and summary will be public in GitHub history.</p><label for="summary">Edit summary (optional)</label><input id="summary" maxlength="100" placeholder="What changed?">',"Publish",async () => {
+function save(previousSummary = "") {
+  modal("Save to the wiki",'<p>Publish as <strong id="publicName"></strong>? Your name, changes, summary and a short browser identifier will appear in public GitHub history.</p><label for="summary">Edit summary (optional)</label><input id="summary" maxlength="100" placeholder="What changed?">',"Publish",async () => {
+    const summary = $("#summary").value;
     let result;
     try {
-      result = await api("save",{text:source.value,sha:base,summary:$("#summary").value});
+      result = await api("save",{text:source.value,sha:base,summary});
     } catch (e) {
+      if (e.status === 401) return requestAccess({summary});
       if (e.status === 409) return conflict(await api("read"));
       throw e;
     }
@@ -315,8 +313,10 @@ function save() {
     dismiss(); setEditing(false);
     modal("Changes saved","<p>GitHub recorded the edit. The public page may take a few minutes to update.</p>","Done",dismiss);
   });
+  $("#publicName").textContent = displayName;
+  $("#summary").value = previousSummary;
 }
-$("#publish").onclick = save;
+$("#publish").onclick = () => save();
 $("#closeEdit").onclick = () => {
   if (source.value === original) { setEditing(false); return; }
   modal("Close the editor?","<p>Keep your unpublished changes on this device to resume later, or discard them.</p>","Keep draft",() => {
@@ -326,10 +326,17 @@ $("#closeEdit").onclick = () => {
     setEditing(false); dismiss();
   },"Discard",() => { removeDraft(); setEditing(false); dismiss(); });
 };
-$("#logout").onclick = () => modal("Forget this browser?",
-  "<p>This removes the signing key and any local draft. You will need approval again. Ask a maintainer to remove the old fingerprint from the list.</p>",
-  "Forget browser",async () => {
-    await identity.forget(); removeDraft(); user = null; setEditing(false); dismiss();
+$("#logout").onclick = () => modal("Sign out of this browser?",
+  "<p>This removes the browser key and any local draft. Download unsaved changes first. You can sign in again with the wiki passcode.</p>",
+  "Sign out",async () => {
+    let offline = false;
+    try { await api("logout"); } catch { offline = true; }
+    await identity.forget();
+    removeDraft();
+    user = displayName = null;
+    setEditing(false);
+    dismiss();
+    if (offline) modal("Signed out locally","<p>The server could not confirm sign-out. Close any other wiki tabs on this device.</p>","Close",dismiss);
   },"Cancel",dismiss);
 window.onbeforeunload = e => {
   if (editing && source.value !== original) { e.preventDefault(); e.returnValue = ""; }

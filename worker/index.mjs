@@ -1,4 +1,4 @@
-import {createHash, sign} from "node:crypto";
+import {createHash, createHmac, sign, timingSafeEqual} from "node:crypto";
 import {Buffer} from "node:buffer";
 
 const origin = "https://peterpaulovics.github.io";
@@ -7,7 +7,6 @@ const repo = "/repos/peterpaulovics/probabilistic-qft-wiki";
 const file = repo + "/contents/docs/wiki.md";
 const repoID = 1495289844;
 const hash = input => createHash("sha256").update(input).digest("hex");
-const approvals = repo + "/contents/docs/editors.txt?ref=main";
 const minute = 60_000;
 const maxBytes = 180_000;
 const cors = {
@@ -26,8 +25,14 @@ function check(condition, status=400, message="Invalid request.") {
 const unavailable = "Editing is unavailable. Please try again later.";
 // Only disclose fixed setup stages. Never echo headers, credentials, or upstream bodies.
 const issue = stage => "Publishing unavailable. Ask the maintainer to check " + stage + ".";
-const denied = "This browser has no current editor approval.";
+const denied = "Could not verify the browser signature. Please reopen the editor.";
 const conflict = "The page changed while you were editing.";
+
+// Keep names and summaries on one line and strip mentions and CI skip directives.
+function publicText(value) {
+  return typeof value === "string" ? value.normalize("NFKC").replace(/[\p{C}@#\[\]<>]/gu," ")
+    .replace(/\s+/gu," ").trim() : "";
+}
 
 export default {
   async fetch(req,env) {
@@ -124,6 +129,7 @@ export class WikiAccess {
     this.storage = ctx.storage;
     this.db = ctx.storage.sql;
     this.db.exec("CREATE TABLE IF NOT EXISTS auth (key TEXT PRIMARY KEY, count INTEGER, expires INTEGER)");
+    this.db.exec("CREATE TABLE IF NOT EXISTS editors (id TEXT PRIMARY KEY, name TEXT NOT NULL, version TEXT NOT NULL)");
   }
   async alarm() { this.db.exec("DELETE FROM auth WHERE expires <= ?",Date.now()); }
   put(key,lifetime) {
@@ -134,6 +140,20 @@ export class WikiAccess {
     if (!this.row(key)) this.put(key,interval);
     const count = this.db.exec("UPDATE auth SET count=count+1 WHERE key=? RETURNING count",key).toArray()[0].count;
     check(count <= max,429,"Too many requests. Please wait a few minutes.");
+  }
+  unlock(id,ip,data,passcode,version) {
+    const attempts = "unlock:"+hash(ip);
+    check((this.row(attempts)?.count || 0) < 5,429,"Too many incorrect passcodes. Try again in 10 minutes.");
+    const candidate = typeof data.passcode === "string" ? data.passcode.trim() : "";
+    if (!timingSafeEqual(Buffer.from(hash(candidate),"hex"),Buffer.from(hash(passcode),"hex"))) {
+      this.limit(attempts,5,10*minute);
+      throw new Problem(401,"Incorrect passcode. Check the latest code in Zulip.");
+    }
+    const name = publicText(data.name);
+    check(name && name.length <= 60 && /[\p{L}\p{N}]/u.test(name),400,"Enter a display name of up to 60 characters.");
+    check(!name.includes(passcode),400,"Keep the passcode out of your public display name.");
+    this.db.exec("INSERT OR REPLACE INTO editors (id,name,version) VALUES (?,?,?)",id,name,version);
+    return reply({name});
   }
   async token() {
     if (!this.gh || this.gh.until < Date.now()) {
@@ -153,7 +173,7 @@ export class WikiAccess {
     let stage = "the publisher storage";
     try {
       const path = new URL(req.url).pathname;
-      check(["/read","/save"].includes(path),404,"Unknown endpoint.");
+      check(["/read","/save","/unlock","/logout"].includes(path),404,"Unknown endpoint.");
       const ip = req.headers.get("CF-Connecting-IP") || "unknown";
       this.db.exec("DELETE FROM auth WHERE expires <= ?",Date.now());
       if (!await this.storage.getAlarm()) await this.storage.setAlarm(Date.now()+10*minute);
@@ -163,32 +183,46 @@ export class WikiAccess {
       const once = id + ":" + nonce;
       check(!this.row(once),403,"Request already used.");
       this.put(once,7*minute);
+      if (path === "/logout") {
+        this.db.exec("DELETE FROM editors WHERE id = ?",id);
+        return reply({ok:true});
+      }
+      const passcode = this.env.WIKI_PASSCODE?.trim();
+      if (!passcode) {
+        return reply({code:"passcode_missing",error:"The maintainer needs to set WIKI_PASSCODE in Cloudflare before editing is available."},503);
+      }
+      // Bind grants to both server secrets. Never store the code or an unkeyed
+      // digest of it in SQLite. Retire old grants on the first request after rotation.
+      const version = createHmac("sha256",this.env.GITHUB_PRIVATE_KEY)
+        .update("qft-wiki-grants-v1\0").update(passcode).digest("hex");
+      if (this.version !== version) {
+        this.db.exec("DELETE FROM editors WHERE version <> ?",version);
+        this.version = version;
+      }
+      if (path === "/unlock") return this.unlock(id,ip,b,passcode,version);
+      const editor = this.db.exec("SELECT name FROM editors WHERE id = ? AND version = ?",id,version).toArray()[0];
+      check(editor,401,"Enter the current wiki passcode.");
       if (path === "/save") {
         check(typeof b.text === "string" && b.text.trim() && !b.text.includes("\0"));
         check(Buffer.byteLength(b.text) <= maxBytes,413,"Please keep the wiki under 180 KB.");
         check(typeof b.sha === "string" && /^[a-f0-9]{40}$/.test(b.sha));
+        check(!b.text.includes(passcode) && !publicText(b.summary).includes(passcode),
+          400,"Remove the wiki passcode from the page or summary before publishing.");
         this.limit("writes:"+id,15,5*minute);
       }
       stage = "the GitHub App connection";
       const token = await this.token();
-      // Require an explicit, current approval in the maintainer-controlled file.
-      // Never use a list from the browser, Pages cache, or a previous session.
-      stage = "the editor approval list";
-      const list = await github(approvals,token);
-      check(list.encoding === "base64" && list.type === "file" && typeof list.content === "string",503,unavailable);
-      check(Buffer.from(list.content,"base64").toString("utf8").split(/\r?\n/).some(line=>line.trim()===id),403,denied);
       stage = "the wiki file on GitHub";
       if (path === "/read") {
         const current = await github(file + "?ref=main",token);
         check(current.encoding === "base64" && current.type === "file",503,unavailable);
-        return reply({text:Buffer.from(current.content,"base64").toString("utf8"),sha:current.sha});
+        return reply({text:Buffer.from(current.content,"base64").toString("utf8"),sha:current.sha,name:editor.name});
       }
 
       // Never accept a repository, path, branch or editor identity from the client.
-      const summary = typeof b.summary === "string" ?
-        b.summary.replace(/[\p{C}@#]/gu," ").replace(/\s+/g," ").trim().slice(0,100) : "";
+      const summary = publicText(b.summary).slice(0,100);
       const result = await github(file,token,"PUT",{
-        message:"QFT wiki · " + id.slice(0,16) + (summary ? " — " + summary : ""),
+        message:"QFT wiki · " + editor.name + " (" + id.slice(0,16) + ")" + (summary ? " — " + summary : ""),
         branch:"main",sha:b.sha,content:Buffer.from(b.text,"utf8").toString("base64")
       });
       return reply({sha:result.content.sha});

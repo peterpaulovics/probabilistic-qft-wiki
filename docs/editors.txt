@@ -1,4 +1,0 @@
-# Approved browser fingerprints, one per line. This file is public.
-# Maintainers must verify each request from the sender's own Probabilistic QFT
-# Zulip account. Reject forwarded codes, guests, bots and inactive accounts.
-# Do not include names, email addresses, private messages or secrets.

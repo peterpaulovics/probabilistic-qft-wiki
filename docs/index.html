@@ -8,21 +8,21 @@
   <title>Probabilistic QFT Wiki</title>
   <link rel="icon" href="mark.svg?v=feynman-acb99c0">
   <link rel="stylesheet" href="vendor/temml.css">
-  <link rel="stylesheet" href="style.css?v=3b0a827">
+  <link rel="stylesheet" href="style.css?v=passcode-1">
   <script defer src="vendor/marked.js"></script>
   <script defer src="vendor/purify.min.js"></script>
   <script defer src="vendor/temml.min.js"></script>
   <script defer src="render.js?v=3b0a827"></script>
   <script defer src="identity.js?v=3b0a827"></script>
   <script defer src="config.js?v=publisher-1"></script>
-  <script defer src="wiki.js?v=3b0a827"></script>
+  <script defer src="wiki.js?v=passcode-1"></script>
 </head>
 <body>
   <header>
     <div class="bar">
       <a class="brand" href="./"><img src="mark.svg?v=feynman-acb99c0" width="36" height="36" alt="">Probabilistic QFT Wiki</a>
       <a class="discussion" href="https://probabilistic-qft.zulipchat.com/" target="_blank" rel="noopener">Zulip</a>
-      <button id="edit" class="primary" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4m-16 12 1-5L17 3a2.83 2.83 0 0 1 4 4L8 20Z"/></svg>Edit<span class="wide"> page</span></button>
+      <button id="edit" aria-label="Edit page" class="primary" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4m-16 12 1-5L17 3a2.83 2.83 0 0 1 4 4L8 20Z"/></svg>Edit<span class="wide"> page</span></button>
       <button id="closeEdit" hidden>Close</button>
       <button id="publish" class="primary" hidden>Save</button>
     </div>
@@ -51,7 +51,7 @@
       </div>
     </div>
     <div id="panes"><textarea id="source" aria-label="Markdown source" spellcheck="false"></textarea><article class="markdown" id="preview" aria-label="Live preview"></article></div>
-    <footer><span id="status" role="status"></span><button id="download">Download draft</button><button id="logout">Forget browser</button></footer>
+    <footer><span id="status" role="status"></span><button id="download">Download draft</button><button id="logout">Sign out</button></footer>
   </div>
   <dialog aria-labelledby="modalTitle">
     <button id="dismiss" aria-label="Close dialog">×</button>
