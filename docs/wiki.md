@@ -2,7 +2,8 @@
 
 This is an overview of slop, Lean, or partially digested proofs of results in lattice models and QFT. Information that should be included:
 - who is working on or interested in cleaning up what;
-- points that would be particularly useful and interesting to understand.
+- points that would be particularly useful and interesting to understand;
+- who should interested people contact with questions about the collaboration.
 
 Coordination and discussion on [QFT Zulip](https://probabilistic-qft.zulipchat.com/).
 
