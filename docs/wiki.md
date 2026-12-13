@@ -65,7 +65,7 @@ Status: [slop and Lean](https://github.com/openai/math)
 ## Digestion
 
 - Zulip
-- Github
+- [Github](https://github.com/bauerscr/nlsm)
 
 # 4d YM
 
