@@ -64,7 +64,8 @@ Status: [slop and Lean](https://github.com/openai/math) *(more specific link nee
 
 ## Digestion
 
-- Zulip
+- Coordinated in NLSM channel on [Zulip](https://probabilistic-qft.zulipchat.com/).
+- Weekly online meetings: Mondays 4pm Amsterdam time; Zoom link in Zulip channel.
 - [Github](https://github.com/bauerscr/nlsm)
 
 # 4d YM
