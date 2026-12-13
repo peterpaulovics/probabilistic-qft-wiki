@@ -16,6 +16,20 @@ The site uses the code as the only membership check. Anyone who obtains it can e
 
 To suspend publishing, remove the secret and deploy. Public reading stays available. Use a fresh code when re-enabling publishing.
 
+## Keep wiki edits independent of Worker deployments
+
+GitHub Pages publishes the article from `docs/wiki.md`. A change to this file can also trigger a Worker deployment even though the publisher code has not changed.
+
+1. In the **probabilistic-qft-wiki** Worker, open **Settings → Build → Build watch paths**.
+2. Keep the include path `*` and add `docs/wiki.md` to **Exclude paths**. Save the setting. This affects Cloudflare Workers Builds only. GitHub Pages will still publish article changes.
+3. After the next edit, check that **Edit page** opens again. The GitHub commit should show a Pages deployment and no new Worker deployment for an article-only change.
+
+If the editor reports a missing passcode, check **Settings → Variables and Secrets** on the production Worker. The name must be exactly `WIKI_PASSCODE` and the type must be **Secret**. If it is missing, add the runtime secret and deploy. If a Text entry uses that name, remove it before adding a Secret with a fresh value. If it is already a Secret, update its value and deploy. Close the message and reopen **Edit page** to check the result.
+
+[wrangler.toml](wrangler.toml) sets `keep_vars = true` so Wrangler preserves variables managed in the dashboard. Cloudflare ordinarily preserves encrypted secrets separately. The configuration cannot recover a missing value. Never add the passcode to `[vars]`, the build settings, or a commit.
+
+[Cloudflare build watch paths](https://developers.cloudflare.com/workers/ci-cd/builds/build-watch-paths/) · [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/#source-of-truth)
+
 ## Set up a new deployment
 
 Skip this section if you already have the GitHub App and Worker.

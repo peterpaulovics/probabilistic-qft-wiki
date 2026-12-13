@@ -4,6 +4,9 @@ compatibility_date = "2025-11-01"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = true
 preview_urls = false
+# Preserve dashboard variables on Git-triggered deployments. Keep sensitive
+# values, including WIKI_PASSCODE, in Cloudflare's runtime secrets.
+keep_vars = true
 
 [[durable_objects.bindings]]
 name = "ACCESS"
