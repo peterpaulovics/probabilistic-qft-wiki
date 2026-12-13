@@ -1,12 +1,12 @@
 # Probabilistic QFT Wiki
 
-The public site reads [one Markdown file](docs/wiki.md). The [file history](https://github.com/peterpaulovics/probabilistic-qft-wiki/commits/main/docs/wiki.md) shows one Git commit per published edit. GitHub lists the app as the committer. The commit message records the verified numeric Zulip ID and optional summary. The repository can stay private.
+The public site reads [one Markdown file](docs/wiki.md). The [file history](https://github.com/peterpaulovics/probabilistic-qft-wiki/commits/main/docs/wiki.md) shows one Git commit per published edit. GitHub lists the app as the committer. The commit message records the verified numeric Zulip ID and optional summary. Both the repository and the published history are public.
 
-## 1. Publish the reader
+## 1. GitHub Pages
 
-In [Settings → Pages](https://github.com/peterpaulovics/probabilistic-qft-wiki/settings/pages), choose **Deploy from a branch**, **main**, **/docs**, then **Save**. Use only that folder. The root README contains a Zulip invitation. A private personal repository needs a [plan with private-repository Pages support](https://docs.github.com/pages/getting-started-with-github-pages/what-is-github-pages). Do not make this repository public just to enable Pages. That would expose the invitation in its history.
+[Pages settings](https://github.com/peterpaulovics/probabilistic-qft-wiki/settings/pages) should show **Deploy from a branch**, **main**, **/docs**. Only this folder is published as the [wiki](https://peterpaulovics.github.io/probabilistic-qft-wiki/). The reader works independently of the editor. Without an editing service, the Edit button explains that the wiki is read-only.
 
-Open [the expected site address](https://peterpaulovics.github.io/probabilistic-qft-wiki/) after deployment. The reader works independently of the editor. Without an editing service, the Edit button explains that the wiki is read-only.
+Before enabling editing, review [Zulip invitations](https://zulip.com/help/invite-new-users). A previous invitation appeared in Git history and the original note. If membership should require approval, revoke that link in Zulip, check registration settings and review existing members.
 
 ## 2. Create the three integrations
 

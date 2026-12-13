@@ -314,7 +314,7 @@ function conflict(latest,oldText = source.value) {
 }
 
 function save() {
-  modal("Save to the wiki",'<p>This publishes your changes and records your Zulip user ID in Git history.</p><label for="summary">Edit summary (optional)</label><input id="summary" maxlength="100" placeholder="What changed?">',"Publish",async () => {
+  modal("Save to the wiki",'<p>Your changes, numeric Zulip user ID and edit summary will be public in GitHub history.</p><label for="summary">Edit summary (optional)</label><input id="summary" maxlength="100" placeholder="What changed?">',"Publish",async () => {
     let result;
     try {
       result = await api("save",{proof:proof(),text:source.value,sha:base,summary:$("#summary").value});

@@ -33,7 +33,7 @@ nav a:hover{background:#f7f9fa;text-decoration:none}
 nav a[aria-current]{background:var(--tint);border-color:var(--accent);color:var(--accent);font-weight:600}
 nav small{display:block;color:var(--muted);font-weight:400}
 .foot{font-size:13px;border-top:1px solid var(--rule);margin-top:22px;padding:18px 0}
-.foot a{color:var(--muted)}
+.foot a{display:block;color:var(--muted);margin-bottom:10px}
 .markdown{font-size:16.5px;line-height:1.72;overflow-wrap:anywhere;min-width:0}
 .markdown :is(h1,h2,h3,h4,h5,h6){line-height:1.32;letter-spacing:-.02em;scroll-margin-top:calc(var(--bar) + 26px);margin:1.45em 0 .58em;font-weight:640}
 .markdown h1{font-size:1.85em;letter-spacing:-.035em;padding-bottom:.32em;border-bottom:1px solid var(--rule)}
@@ -86,7 +86,9 @@ footer span{margin-right:auto}
   aside{position:static;max-height:none;overflow:visible;padding:0 0 12px;margin-bottom:12px}
   summary{margin:14px 0 0;font-size:12px;list-style:revert;list-style-position:inside}
   nav{margin-top:12px}
-  .foot,.wide,kbd{display:none}
+  .wide,kbd{display:none}
+  .foot{display:flex;gap:16px;margin-top:12px;padding:8px 0 0}
+  .foot a{margin:0}
   .markdown{font-size:16px}
   .markdown h1{font-size:1.65em}
   .brand{font-size:16px;gap:6px}
