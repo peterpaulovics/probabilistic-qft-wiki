@@ -65,6 +65,9 @@ dialog input{margin:6px 0 12px;font-size:16px}
 .editing{overflow:hidden}
 .editing .bar{max-width:none;padding-inline:20px;gap:10px}
 .editing main,.editing .discussion{display:none}
+#snapshot{padding:10px 20px;text-align:center;background:var(--tint);font-size:14px}
+#snapshot a{text-decoration:underline}
+.editing #snapshot{display:none}
 #editor{display:flex;flex-direction:column;height:calc(100dvh - var(--bar))}
 .tools,footer{padding:8px 19px;gap:10px;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
 .tools button,footer button{border:none;padding:5px 10px;border-radius:4px}

@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://probabilistic-qft-wiki.paulovics99.workers.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://probabilistic-qft-wiki.paulovics99.workers.dev https://raw.githubusercontent.com/peterpaulovics/probabilistic-qft-wiki/main/docs/wiki.md https://api.github.com/repos/peterpaulovics/probabilistic-qft-wiki/contents/docs/wiki.md; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Probabilistic QFT Wiki</title>
   <link rel="icon" href="mark.svg?v=feynman-acb99c0">
   <link rel="stylesheet" href="vendor/temml.css">
-  <link rel="stylesheet" href="style.css?v=passcode-1">
+  <link rel="stylesheet" href="style.css?v=reader-1">
   <script defer src="vendor/marked.js"></script>
   <script defer src="vendor/purify.min.js"></script>
   <script defer src="vendor/temml.min.js"></script>
   <script defer src="render.js?v=3b0a827"></script>
   <script defer src="identity.js?v=3b0a827"></script>
   <script defer src="config.js?v=publisher-1"></script>
-  <script defer src="wiki.js?v=passcode-1"></script>
+  <script defer src="wiki.js?v=reader-1"></script>
 </head>
 <body>
   <header>
@@ -27,11 +27,12 @@
       <button id="publish" class="primary" hidden>Save</button>
     </div>
   </header>
+  <div id="snapshot" role="status" hidden>Showing the GitHub Pages copy. It may be out of date. <a href="https://github.com/peterpaulovics/probabilistic-qft-wiki/blob/main/docs/wiki.md" rel="noopener" target="_blank">Check the latest revision on GitHub</a></div>
   <main>
     <aside>
       <div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" aria-label="Search this wiki" placeholder="Find in wiki"><kbd>/</kbd></div>
       <details id="outline" open><summary>Contents</summary><nav aria-label="Contents"></nav></details>
-      <div class="foot"><a href="https://github.com/peterpaulovics/probabilistic-qft-wiki/commits/main/docs/wiki.md" rel="noopener" target="_blank">Revision history</a><a href="wiki.md" download>Download Markdown</a></div>
+      <div class="foot"><a href="https://github.com/peterpaulovics/probabilistic-qft-wiki/commits/main/docs/wiki.md" rel="noopener" target="_blank">Revision history</a><a id="markdown" download="wiki.md" hidden>Download Markdown</a></div>
     </aside>
     <article id="paper" class="markdown">Loading the catalogue…</article>
   </main>
@@ -61,6 +62,6 @@
       <div class="actions"><button type="button" id="alternative" hidden></button><button class="primary" id="submit"></button></div>
     </form>
   </dialog>
-  <noscript>JavaScript is required for the editor. <a href="wiki.md">Read the Markdown file</a>.</noscript>
+  <noscript>JavaScript is required for the editor. <a href="https://github.com/peterpaulovics/probabilistic-qft-wiki/blob/main/docs/wiki.md">Read the wiki on GitHub</a>.</noscript>
 </body>
 </html>

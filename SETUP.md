@@ -16,9 +16,15 @@ The site uses the code as the only membership check. Anyone who obtains it can e
 
 To suspend publishing, remove the secret and deploy. Public reading stays available. Use a fresh code when re-enabling publishing.
 
+## How the public article updates
+
+GitHub Pages hosts the interface. On each page load the reader requests `docs/wiki.md` from the repository's `main` branch at raw.githubusercontent.com. If that fails, it tries the public GitHub Contents API. Both requests omit credentials. If both fail, a notice identifies the copy bundled with the last Pages deployment. **Download Markdown** saves the displayed revision. The editor continues to check the latest revision through the Worker before publishing.
+
+Article edits can be read on refresh without waiting for Pages. A successful Pages deployment is still needed for changes to the interface and the fallback copy. If the repository moves, update the reader URLs in [docs/wiki.js](docs/wiki.js) and the permitted paths and links in [docs/index.html](docs/index.html).
+
 ## Keep wiki edits independent of Worker deployments
 
-GitHub Pages publishes the article from `docs/wiki.md`. A change to this file can also trigger a Worker deployment even though the publisher code has not changed.
+An article change can also trigger a Worker deployment even though the publisher code has not changed.
 
 1. In the **probabilistic-qft-wiki** Worker, open **Settings → Build → Build watch paths**.
 2. Keep the include path `*` and add `docs/wiki.md` to **Exclude paths**. Save the setting. This affects Cloudflare Workers Builds only. GitHub Pages will still publish article changes.
@@ -55,7 +61,7 @@ Install [Node.js 24](https://nodejs.org/en/download) and [Git](https://git-scm.c
 ```sh
 git clone https://github.com/peterpaulovics/probabilistic-qft-wiki.git
 cd probabilistic-qft-wiki
-node --test worker/test.mjs
+node --test worker/test.mjs tests/reader.test.mjs
 npx wrangler@4 login
 npx wrangler@4 deploy
 ```
@@ -92,7 +98,7 @@ npx wrangler@4 secret put WIKI_PASSCODE
 
 The current URL is configured in [docs/config.js](docs/config.js) and in the `connect-src` policy in [docs/index.html](docs/index.html). If the Worker URL changes, update both files with its HTTPS origin and commit the changes to main. Wait for [Pages deployment](https://github.com/peterpaulovics/probabilistic-qft-wiki/actions) to succeed. Configure any replacements for the repository ID, owner or Pages origin in [worker/index.mjs](worker/index.mjs) before deploying elsewhere.
 
-Follow the private window test above. When you have an intentional correction to make, publish it and check [wiki history](https://github.com/peterpaulovics/probabilistic-qft-wiki/commits/main/docs/wiki.md). The public page may take a few minutes to refresh. If publishing fails, check the three Worker secrets, the app installation on this repository and the branch rules. Avoid disclosing credentials in diagnostics.
+Follow the private window test above. When you have an intentional correction to make, publish it and check [wiki history](https://github.com/peterpaulovics/probabilistic-qft-wiki/commits/main/docs/wiki.md). Refresh the public page to see the revision. If publishing fails, check the three Worker secrets, the app installation on this repository and the branch rules. Avoid disclosing credentials in diagnostics.
 
 ## Security and maintenance
 

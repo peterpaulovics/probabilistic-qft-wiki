@@ -7,8 +7,14 @@ const draftKey = "probabilistic-qft-wiki:draft:v1";
 let base = "", original = "", user, displayName, active, headings = [];
 let editing = false, busy = false, timer;
 
-function read(text) {
+function read(text, snapshot = false) {
   typeset(paper, text);
+  $("#snapshot").hidden = !snapshot;
+  // Keep the download in sync with the rendered article, even after a save.
+  const markdown = $("#markdown");
+  if (markdown.href) URL.revokeObjectURL(markdown.href);
+  markdown.href = URL.createObjectURL(new Blob([text],{type:"text/markdown;charset=utf-8"}));
+  markdown.hidden = false;
   headings = [...paper.querySelectorAll("h1")];
   if (!headings.length) headings = [...paper.querySelectorAll("h2,h3")];
   query.value = "";
@@ -311,7 +317,7 @@ function save(previousSummary = "") {
     removeDraft();
     read(source.value); base = result.sha;
     dismiss(); setEditing(false);
-    modal("Changes saved","<p>GitHub recorded the edit. The public page may take a few minutes to update.</p>","Done",dismiss);
+    modal("Changes saved","<p>GitHub recorded your edit. Readers can refresh the wiki to see the latest revision.</p>","Done",dismiss);
   });
   $("#publicName").textContent = displayName;
   $("#summary").value = previousSummary;
@@ -341,10 +347,35 @@ $("#logout").onclick = () => modal("Sign out of this browser?",
 window.onbeforeunload = e => {
   if (editing && source.value !== original) { e.preventDefault(); e.returnValue = ""; }
 };
-fetch("wiki.md",{cache:"no-cache"}).then(r => {
-  if (!r.ok) throw Error();
-  return r.text();
-}).then(text => {
-  read(text);
-  try { if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView(); } catch {}
-}).catch(() => {paper.innerHTML = 'Could not load the wiki. <a href="wiki.md">Open the Markdown file</a>.';});
+const markdownTypes = new Set([
+  "text/plain", "text/markdown", "text/x-markdown", "application/octet-stream",
+  "application/vnd.github.raw", "application/vnd.github.raw+json"
+]);
+
+async function openReader() {
+  // Read main directly. A fresh query avoids reusing a cached branch URL after a save.
+  // The editor still uses the signed Worker API for revision checks and writes.
+  const repo = "peterpaulovics/probabilistic-qft-wiki";
+  const sources = [
+    {url:"https://raw.githubusercontent.com/" + repo + "/main/docs/wiki.md?v=" + Date.now()},
+    {url:"https://api.github.com/repos/" + repo + "/contents/docs/wiki.md?ref=main",
+      headers:{Accept:"application/vnd.github.raw+json"}},
+    {url:"wiki.md",snapshot:true}
+  ];
+  for (const {url,headers,snapshot} of sources) {
+    try {
+      const response = await fetch(url,{
+        headers, cache:"no-store", credentials:"omit", redirect:"error", signal:AbortSignal.timeout(4500)
+      });
+      const type = response.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase();
+      if (response.status !== 200 || !markdownTypes.has(type)) continue;
+      const text = await response.text();
+      if (!text.trim() || text.includes("\0")) continue;
+      read(text,snapshot);
+    } catch { continue; }
+    try { if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView(); } catch {}
+    return;
+  }
+  paper.innerHTML = 'Could not load the wiki. <a href="https://github.com/peterpaulovics/probabilistic-qft-wiki/blob/main/docs/wiki.md">Read the article on GitHub</a>.';
+}
+openReader();
