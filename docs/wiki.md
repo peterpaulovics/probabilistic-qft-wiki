@@ -121,4 +121,6 @@ Status: [partial slop](https://github.com/chrjuwebb/criticalshG)
 
 ## Higher spin models
 
+# Uncategorized results
+
 ...
