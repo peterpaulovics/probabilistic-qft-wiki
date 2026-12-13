@@ -1,4 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="#126c61" stroke-width="2.1" stroke-linecap="round">
- <path d="M3 5 12 20 3 35M37 5 28 20 37 35"/>
- <circle cx="20" cy="20" r="8"/><g fill="#126c61"><circle cx="12" cy="20" r="2.3"/><circle cx="28" cy="20" r="2.3"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <title>Normal distribution with the central probability shaded</title>
+  <!-- Mean 20, standard deviation 6. Shade the interval within one standard deviation. -->
+  <path fill="#50b9a6" d="M14 17.23 C15 14.6 16 11.97 17 10.06 S 19 7 20 7 S 22 8.14 23 10.06 S 25 14.6 26 17.23 V33 H14 Z"/>
+  <g fill="none" stroke="#096a61" stroke-linecap="round">
+    <path stroke-width="2.8" d="M2 32.71 C3 32.57 4 32.33 5 31.86 S 7 30.65 8 29.48 S 10 26.67 11 24.56 S 13 19.86 14 17.23 S 16 11.97 17 10.06 S 19 7 20 7 S 22 8.14 23 10.06 S 25 14.6 26 17.23 S 28 22.45 29 24.56 S 31 28.31 32 29.48 S 34 31.38 35 31.86 S 37 32.57 38 32.71"/>
+    <path stroke-width="2.4" d="M2 33 H38"/>
+  </g>
 </svg>
