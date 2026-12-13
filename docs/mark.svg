@@ -1,18 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <title>Ising model on a 3 by 3 square lattice</title>
-  <desc>Teal arrows show up spins and orange arrows show down spins. Bonds connect nearest neighbours.</desc>
-  <path stroke="#aac9c6" stroke-width="2.3" d="M8 8H40V40H8ZM8 24H40M24 8V40"/>
-  <g stroke="#086c63" stroke-width="3.4">
-    <path d="M8 14V2M3.5 6.4 8 2l4.5 4.4"/>
-    <path d="M24 14V2M19.5 6.4 24 2l4.5 4.4"/>
-    <path d="M8 30V18M3.5 22.4 8 18l4.5 4.4"/>
-    <path d="M8 46V34M3.5 38.4 8 34l4.5 4.4"/>
-    <path d="M24 46V34M19.5 38.4 24 34l4.5 4.4"/>
-  </g>
-  <g stroke="#d25c3e" stroke-width="3.4">
-    <path d="M40 2V14M35.5 9.6 40 14l4.5-4.4"/>
-    <path d="M24 18V30M19.5 25.6 24 30l4.5-4.4"/>
-    <path d="M40 18V30M35.5 25.6 40 30l4.5-4.4"/>
-    <path d="M40 34V46M35.5 41.6 40 46l4.5-4.4"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="#126c61" stroke-width="2.1" stroke-linecap="round">
+ <path d="M3 5 12 20 3 35M37 5 28 20 37 35"/>
+ <circle cx="20" cy="20" r="8"/><g fill="#126c61"><circle cx="12" cy="20" r="2.3"/><circle cx="28" cy="20" r="2.3"/></g>
 </svg>
