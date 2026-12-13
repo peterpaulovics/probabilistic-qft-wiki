@@ -1,0 +1,122 @@
+# Scope and contents
+
+This is an overview of slop, Lean, or partially digested proofs of results in lattice models and QFT. Information that should be included:
+- who is working on or interested in cleaning up what;
+- points that would be particularly useful and interesting to understand.
+
+Coordination and discussion on [QFT Zulip](https://probabilistic-qft.zulipchat.com/).
+
+[TOC]
+
+# Ising model
+
+## Finite range Ising model
+
+Status: slop
+
+Results:
+- IRB
+- continuity in 3d
+- triviality in 4d
+- continuity n 2d
+- 1/n exponent for boundary correlations in 2d
+- universality of bulk spin correlations in 2d
+- lots of results for Blume-Capel
+
+# XY model
+
+## GFF for Discrete Gaussian and other height functions in full high temperature phase
+
+Status: [OAI slop](https://github.com/openai/math/blob/main/preprints/BKT-universality-for-height-and-planar-spin-fields-September-24-2026/paper.pdf)
+
+## Critical spin correlation exponent
+
+Status: [OAI slop](https://github.com/openai/math/blob/main/preprints/The-critical-correlation-exponent-of-the-planar-XY-model-September-24-2026/paper.pdf)
+
+## Essential singularity for mass of XY
+
+Status: [OAI slop](https://github.com/openai/math/blob/main/preprints/Essential-Singularity-of-the-Correlation-Length-in-the-Planar-XY-Model-October-5-2026/paper.pdf)
+
+# Classical O(n) models
+
+## Lee-Yang theorem for all n
+
+Status: [slop](...)
+
+## Second Griffiths inequality
+
+Status: open
+
+Attempt slops: ...
+
+# 2d NLSM (compact symmetric target)
+
+## Exponential decay on lattice
+
+### Noncommutative Mermin-Wagner version
+
+Status: [slop and Lean](https://github.com/openai/math)
+
+### Stiffness renormalization version
+
+- Section 2 of ...
+
+## Digestion
+
+- Zulip
+- Github
+
+# 4d YM
+
+- [OAI slop and Lean](https://...)
+- [Anthropic slop](https://...)
+- ...
+
+# 3d YM
+
+...
+
+# 2d sine-Gordon
+
+## Mass gap up to $8\pi$
+
+Status: [slop](https://github.com/bauerscr/sg-slop)
+
+## Marginal continuum limit and mass gap at $8\pi$
+
+Status: [slop](https://arxiv.org/html/2611.29024v1)
+
+## Log-Sobolev inequality for massive sine-Gordon up to $8\pi$
+
+Status: [slop](https://arxiv.org/abs/2611.01403) and [Lean](https://bitbucket.org/rolandb/radu-lean)
+
+## Log-Sobolev inequality for lattice sine-Gordon and Discrete Gaussian model
+
+Status: [slop and Lean](https://bitbucket.org/rolandb/radu-lean)
+
+## Integrability
+
+Status: partial slop
+
+
+# 2d sinh-Gordon
+
+## Existence of infinite volume model and mass gap for all b>0, freezing for b>1
+
+Status: [slop and human writeup in progress](https://github.com/chrjuwebb/criticalshG)
+
+## Integrability
+
+Status: [partial slop](https://github.com/chrjuwebb/criticalshG)
+
+# Hyperbolic sigma models
+
+## Arboreal gas
+
+- Continuum limit of finite-volume model in 2d
+- Exponential decay and mixing for lattice model in 2d
+- Mass exponent $e^{-2\pi \beta} < m < e^{-(2\pi/3)\beta}$
+
+## Higher spin models
+
+...

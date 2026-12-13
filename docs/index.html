@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://*.workers.dev https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Probabilistic QFT Wiki</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="vendor/temml.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/marked.js"></script>
+  <script defer src="vendor/purify.min.js"></script>
+  <script defer src="vendor/temml.min.js"></script>
+  <script defer src="render.js"></script>
+  <script defer src="config.js"></script>
+  <script defer src="wiki.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="./"><img src="mark.svg" width="36" height="36" alt="">Probabilistic QFT Wiki</a>
+      <a class="discussion" href="https://probabilistic-qft.zulipchat.com/" target="_blank" rel="noopener">Zulip ↗</a>
+      <button id="edit" class="primary" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4m-16 12 1-5L17 3a2.83 2.83 0 0 1 4 4L8 20Z"/></svg>Edit<span class="wide"> page</span></button>
+      <button id="closeEdit" hidden>Close</button>
+      <button id="publish" class="primary" hidden>Save</button>
+    </div>
+  </header>
+  <main>
+    <aside>
+      <div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" aria-label="Search this wiki" placeholder="Find in wiki"><kbd>/</kbd></div>
+      <details id="outline" open><summary>Contents</summary><nav aria-label="Contents"></nav></details>
+      <div class="foot"><a href="wiki.md" download>Download Markdown ↓</a></div>
+    </aside>
+    <article id="paper" class="markdown">Loading the catalogue…</article>
+  </main>
+  <div id="editor" hidden>
+    <div class="tools">
+      <div id="formats" role="group" aria-label="Formatting">
+        <button data-tool="heading" title="Heading">H₂</button>
+        <button data-tool="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+        <button data-tool="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+        <button data-tool="list" title="List">☷</button>
+        <button data-tool="link" title="Link (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14 14 10m-3-3 3-3a4.25 4.25 0 0 1 6 6l-3 3m-4 4-3 3a4.25 4.25 0 0 1-6-6l3-3"/></svg></button>
+        <button data-tool="math" title="Inline equation">∑</button>
+        <button data-tool="code" title="Code">&lt;/&gt;</button>
+      </div>
+      <div id="views" role="group" aria-label="Editor layout">
+        <button data-mode="write">Write</button><button data-mode="split">Split</button><button data-mode="preview">Preview</button>
+      </div>
+    </div>
+    <div id="panes"><textarea id="source" aria-label="Markdown source" spellcheck="false"></textarea><article class="markdown" id="preview" aria-label="Live preview"></article></div>
+    <footer><span id="status" role="status"></span><button id="download">Download draft</button><button id="logout">Sign out</button></footer>
+  </div>
+  <dialog aria-labelledby="modalTitle">
+    <button id="dismiss" aria-label="Close dialog">×</button>
+    <h2 id="modalTitle"></h2>
+    <form><div id="prompt"></div><div id="challenge"></div>
+      <p id="error" role="alert"></p>
+      <div class="actions"><button type="button" id="alternative" hidden></button><button class="primary" id="submit"></button></div>
+    </form>
+  </dialog>
+  <noscript>JavaScript is required for the editor. <a href="wiki.md">Read the Markdown file</a>.</noscript>
+</body>
+</html>
