@@ -69,7 +69,7 @@ Status: [slop and Lean](https://github.com/openai/math)
 
 # 4d YM
 
-- [OAI slop and Lean](https://...)
+- [OAI slop and Lean](https://github.com/yang-mills-group/submissions)
 - [Anthropic slop](https://...)
 - ...
 
