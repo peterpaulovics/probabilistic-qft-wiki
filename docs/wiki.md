@@ -56,7 +56,7 @@ Attempt slops: ...
 
 ### Noncommutative Mermin-Wagner version
 
-Status: [slop and Lean](https://github.com/openai/math)
+Status: [slop and Lean](https://github.com/openai/math) *(more specific link needed)*
 
 ### Stiffness renormalization version
 
