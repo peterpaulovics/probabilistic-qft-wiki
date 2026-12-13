@@ -1,6 +1,6 @@
 # Set up publishing for the Probabilistic QFT Wiki
 
-The [reader](https://peterpaulovics.github.io/probabilistic-qft-wiki/) is hosted on GitHub Pages from main → /docs. The [catalogue](docs/wiki.md) is the source of truth. This guide connects the **Publish** button. Only the site owner needs a Cloudflare account and GitHub App. Contributors need neither.
+The [reader](https://peterpaulovics.github.io/probabilistic-qft-wiki/) is hosted on GitHub Pages. The [catalogue](docs/wiki.md) is the source of truth. This guide connects the **Publish** button. Only the site owner needs a Cloudflare account and GitHub App. Contributors need neither.
 
 ## Enable or rotate the shared passcode
 
@@ -20,15 +20,21 @@ To suspend publishing, remove the secret and deploy. Public reading stays availa
 
 GitHub Pages hosts the interface. On each page load the reader requests `docs/wiki.md` from the repository's `main` branch at raw.githubusercontent.com. If that fails, it tries the public GitHub Contents API. Both requests omit credentials. If both fail, a notice identifies the copy bundled with the last Pages deployment. **Download Markdown** saves the displayed revision. The editor continues to check the latest revision through the Worker before publishing.
 
-Article edits can be read on refresh without waiting for Pages. A successful Pages deployment is still needed for changes to the interface and the fallback copy. If the repository moves, update the reader URLs in [docs/wiki.js](docs/wiki.js) and the permitted paths and links in [docs/index.html](docs/index.html).
+Article edits can be read on refresh without waiting for Pages. If the repository moves, update the reader URLs in [docs/wiki.js](docs/wiki.js) and the permitted paths and links in [docs/index.html](docs/index.html).
+
+## Publish the interface on GitHub Pages
+
+Keep **Settings → Pages → Build and deployment → Source** set to **GitHub Actions**. The [Publish wiki interface workflow](.github/workflows/pages.yml) publishes the `docs` directory from `main` when a site file other than `docs/wiki.md` changes or the workflow itself changes. A push that changes both the article and the interface deploys once. Changes confined to the article, the Worker or repository documentation skip Pages.
+
+The fallback copy of the article updates with each interface deployment. To refresh it manually, open **Actions → Publish wiki interface → Run workflow**, select **main** and run the workflow. Switching the Pages source back to **Deploy from a branch** would restore automatic deployments for every edit.
 
 ## Keep wiki edits independent of Worker deployments
 
 An article change can also trigger a Worker deployment even though the publisher code has not changed.
 
 1. In the **probabilistic-qft-wiki** Worker, open **Settings → Build → Build watch paths**.
-2. Keep the include path `*` and add `docs/wiki.md` to **Exclude paths**. Save the setting. This affects Cloudflare Workers Builds only. GitHub Pages will still publish article changes.
-3. After the next edit, check that **Edit page** opens again. The GitHub commit should show a Pages deployment and no new Worker deployment for an article-only change.
+2. Keep the include path `*` and add `docs/wiki.md` to **Exclude paths**. Save the setting. This affects Cloudflare Workers Builds only.
+3. After the next article-only edit, check the article in a fresh tab. The commit should appear in [wiki history](https://github.com/peterpaulovics/probabilistic-qft-wiki/commits/main/docs/wiki.md) without triggering a Pages deployment or a Worker build.
 
 If the editor reports a missing passcode, check **Settings → Variables and Secrets** on the production Worker. The name must be exactly `WIKI_PASSCODE` and the type must be **Secret**. If it is missing, add the runtime secret and deploy. If a Text entry uses that name, remove it before adding a Secret with a fresh value. If it is already a Secret, update its value and deploy. Close the message and reopen **Edit page** to check the result.
 
