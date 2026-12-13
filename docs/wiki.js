@@ -4,8 +4,8 @@ const paper = $("#paper"), source = $("#source"), preview = $("#preview"), nav =
 const outline = $("#outline"), query = $("#query"), dialog = $("dialog"), form = $("form");
 const narrow = matchMedia("(max-width:820px)");
 const draftKey = "probabilistic-qft-wiki:draft:v1";
-let base = "", original = "", session = "", user, widget, active, headings = [];
-let editing = false, busy = false, timer, sitekey = "", challengeScript;
+let base = "", original = "", user, active, headings = [];
+let editing = false, busy = false, timer;
 
 function read(text) {
   typeset(paper, text);
@@ -105,12 +105,14 @@ window.addEventListener("keydown", e => {
 });
 
 async function api(route, body = {}) {
-  if (!EDIT_API) throw Error("Editing is not connected yet.");
+  if (!EDIT_API) throw Error("Publishing is not connected yet. Your draft is saved locally.");
+  const signingKey = await identity.get();
+  if (signingKey.id !== user) throw Error("Please reopen the editor in your approved browser.");
+  const signed = await signingKey.sign(route,body);
   const r = await fetch(EDIT_API + "/" + route,{
-    method:"POST", headers:{"Content-Type":"application/json",...(session ? {Authorization:"Bearer " + session} : {})},
-    body:JSON.stringify(body),credentials:"omit",redirect:"error",signal:AbortSignal.timeout(25000)
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(signed),credentials:"omit",redirect:"error",signal:AbortSignal.timeout(25000)
   });
-  if (r.status === 401) session = "";
   const result = await r.json();
   if (!r.ok) {
     const error = Error(result.error || "Please try again.");
@@ -120,13 +122,7 @@ async function api(route, body = {}) {
   return result;
 }
 
-function clearWidget() {
-  if (widget != null) window.turnstile.remove(widget);
-  widget = null;
-  $("#challenge").replaceChildren();
-}
 function dismiss() {
-  clearWidget();
   dialog.close();
 }
 dialog.oncancel = e => { e.preventDefault(); if (!busy) dismiss(); };
@@ -136,7 +132,6 @@ function lock(on) {
   for (const b of dialog.querySelectorAll("button")) b.disabled = on;
 }
 function modal(title,html,label,action,alt,other) {
-  clearWidget();
   lock(false);
   $("#modalTitle").textContent = title;
   $("#prompt").innerHTML = html; // constant interface text only
@@ -153,67 +148,56 @@ function modal(title,html,label,action,alt,other) {
     try { await action(); }
     catch (err) {
       $("#error").textContent = err.message;
-      if (widget != null) window.turnstile.reset(widget);
     } finally { lock(false); }
   };
   if (!dialog.open) dialog.showModal();
   dialog.querySelector("input")?.focus();
 }
 
-async function protect(action) {
-  if (!challengeScript) challengeScript = new Promise((resolve,reject) => {
-    const script = document.createElement("script");
-    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-    script.onload = resolve;
-    script.onerror = reject;
-    document.head.append(script);
-  });
-  try {
-    await challengeScript;
-    if (!dialog.open || !(action === "signin" ? $("#uid") : $("#summary"))) return;
-    widget = window.turnstile.render("#challenge",{sitekey,action,size:"flexible",theme:"light"});
-  } catch { $("#error").textContent = "Could not load the bot check. Please reload and try again."; }
+function requestAccess() {
+  const message = "I’m requesting editor access to the Probabilistic QFT Wiki for my own browser. My verification code is:\n" + user;
+  modal("Verify once with Zulip",
+    '<p>Copy your request and send it directly to the wiki maintainer in <a href="https://probabilistic-qft.zulipchat.com/" rel="noopener" target="_blank">Probabilistic QFT Zulip</a> from your own account.</p>' +
+    '<textarea id="verification" aria-label="Your request" rows="6" readonly></textarea>' +
+    '<p>Only send the code shown here on your own device. After approval, use this browser to edit without signing in again.</p>' +
+    (EDIT_API ? '' : '<p class="notice">You can request access now. Publishing is still being set up.</p>'),
+    "Copy request",async () => {
+      try {
+        await navigator.clipboard.writeText(message);
+        $("#submit").textContent = "Copied";
+      } catch {
+        $("#verification").select();
+        $("#error").textContent = "Copy the selected request with Ctrl+C or ⌘C.";
+      }
+    },"Check approval",() => { dismiss(); openDocument(); });
+  $("#verification").value = message;
 }
-function proof() {
-  const token = widget != null && window.turnstile.getResponse(widget);
-  if (!token) throw Error("Please complete the bot check first.");
-  return token;
-}
-
-async function login() {
-  if (!EDIT_API) {
-    modal("Editing is not connected",'<p>This wiki is read-only until the Zulip verification service is configured. You can still search or download the <a href="wiki.md" download>Markdown file</a>.</p>',"Back to reading",dismiss);
-    return;
+async function documentForEditor() {
+  if (EDIT_API) return api("read");
+  // Allow approved browsers to draft while the independent publisher is offline.
+  // This public list has no authority to write to GitHub.
+  const list = await fetch("editors.txt",{cache:"no-store"});
+  if (!list.ok) throw Error("Could not check the list of approved editors.");
+  if (!(await list.text()).split(/\r?\n/).some(line=>line.trim()===user)) {
+    const error = Error("Waiting for approval.");
+    error.status = 403;
+    throw error;
   }
-  if (session) return openDocument();
-  modal("Edit with Zulip",'<p>Open your profile in <a target="_blank" rel="noopener" href="https://probabilistic-qft.zulipchat.com/">Probabilistic QFT Zulip ↗</a> and copy your numeric user ID. We’ll send you a private sign-in code.</p><label for="uid">Zulip user ID</label><input id="uid" inputmode="numeric" pattern="[0-9]{1,12}" required autocomplete="off">',"Send code",async () => {
-    const id = Number($("#uid").value);
-    if (editing && user !== id) throw Error("Sign in with the same account to publish this draft.");
-    const {challenge} = await api("start",{id,proof:proof()});
-    modal("Check your Zulip messages",'<p>Enter the eight-digit code sent to your account within five minutes. Only active human members can edit.</p><label for="code">Verification code</label><input id="code" inputmode="numeric" pattern="[0-9]{8}" required autocomplete="one-time-code">',"Verify",async () => {
-      const data = await api("verify",{challenge,code:$("#code").value});
-      user = id;
-      session = data.session;
-      dismiss();
-      await openDocument();
-    },"Start over",login);
-  });
-  try {
-    const config = await api("config");
-    if (!dialog.open || !$("#uid")) return;
-    sitekey = config.sitekey;
-    await protect("signin");
-  } catch { $("#error").textContent = "Editing is temporarily unavailable. Please try again later."; }
+  const r = await fetch("wiki.md",{cache:"no-store"});
+  if (!r.ok) throw Error("Could not read the latest catalogue.");
+  const text = await r.text();
+  const bytes = new TextEncoder();
+  const git = "blob " + bytes.encode(text).length + "\0" + text;
+  const sha = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-1",bytes.encode(git))),
+    i=>i.toString(16).padStart(2,"0")).join("");
+  return {text,sha};
 }
-$("#edit").onclick = login;
+$("#edit").onclick = openDocument;
 async function openDocument() {
   $("#edit").disabled = true;
   try {
-    const latest = await api("read");
-    if (editing) {
-      if (latest.sha !== base) return conflict(latest);
-      return save();
-    }
+    user = (await identity.get()).id;
+    const latest = await documentForEditor();
     read(latest.text);
     original = latest.text;
     base = latest.sha;
@@ -228,7 +212,7 @@ async function openDocument() {
       },"Discard",() => { removeDraft(); dismiss(); });
     }
   } catch(e) {
-    if (e.status === 401 && !editing) return login();
+    if (e.status === 403 && !editing) return requestAccess();
     modal("Couldn’t open the editor","", "Close",dismiss);
     $("#error").textContent = e.message;
   } finally { $("#edit").disabled = false; }
@@ -241,7 +225,7 @@ function setEditing(on) {
   for (const el of [$("#editor"),$("#publish"),$("#closeEdit")]) el.hidden = !on;
   if (on) {
     view(narrow.matches ? "write" : "split");
-    $("#status").textContent = "Signed in · Zulip " + user;
+    $("#status").textContent = EDIT_API ? "Verified browser" : "Verified · Local drafts only";
     $("#publish").disabled = source.value === original;
     updatePreview();
     source.scrollTop = preview.scrollTop = 0;
@@ -314,13 +298,16 @@ function conflict(latest,oldText = source.value) {
 }
 
 function save() {
-  modal("Save to the wiki",'<p>Your changes, numeric Zulip user ID and edit summary will be public in GitHub history.</p><label for="summary">Edit summary (optional)</label><input id="summary" maxlength="100" placeholder="What changed?">',"Publish",async () => {
+  if (!EDIT_API) {
+    modal("Publishing is not connected","<p>Keep this draft in your browser or download a copy. Once publishing is enabled, reopen the editor to resume.</p>","Keep editing",dismiss,"Download draft",()=>download(source.value));
+    return;
+  }
+  modal("Save to the wiki",'<p>Your changes, editor fingerprint prefix and summary will be public in GitHub history.</p><label for="summary">Edit summary (optional)</label><input id="summary" maxlength="100" placeholder="What changed?">',"Publish",async () => {
     let result;
     try {
-      result = await api("save",{proof:proof(),text:source.value,sha:base,summary:$("#summary").value});
+      result = await api("save",{text:source.value,sha:base,summary:$("#summary").value});
     } catch (e) {
       if (e.status === 409) return conflict(await api("read"));
-      if (e.status === 401) { dismiss(); return login(); }
       throw e;
     }
     removeDraft();
@@ -328,19 +315,22 @@ function save() {
     dismiss(); setEditing(false);
     modal("Changes saved","<p>GitHub recorded the edit. The public page may take a few minutes to update.</p>","Done",dismiss);
   });
-  protect("publish");
 }
-$("#publish").onclick = () => session ? save() : login();
-function leave(signout) {
-  const exit = async () => {
-    if (signout) { api("logout").catch(()=>{}); session=""; }
-    removeDraft(); setEditing(false); dismiss();
-  };
-  if (source.value !== original) modal("Discard unpublished changes?","<p>Download your draft first if you need to keep a copy.</p>","Discard and close",exit,"Keep editing",dismiss);
-  else exit();
-}
-$("#closeEdit").onclick = () => leave(false);
-$("#logout").onclick = () => leave(true);
+$("#publish").onclick = save;
+$("#closeEdit").onclick = () => {
+  if (source.value === original) { setEditing(false); return; }
+  modal("Close the editor?","<p>Keep your unpublished changes on this device to resume later, or discard them.</p>","Keep draft",() => {
+    try {
+      localStorage.setItem(draftKey+user,JSON.stringify({sha:base,text:source.value}));
+    } catch { throw Error("Download the draft before closing. Storage is unavailable."); }
+    setEditing(false); dismiss();
+  },"Discard",() => { removeDraft(); setEditing(false); dismiss(); });
+};
+$("#logout").onclick = () => modal("Forget this browser?",
+  "<p>This removes the signing key and any local draft. You will need approval again. Ask a maintainer to remove the old fingerprint from the list.</p>",
+  "Forget browser",async () => {
+    await identity.forget(); removeDraft(); user = null; setEditing(false); dismiss();
+  },"Cancel",dismiss);
 window.onbeforeunload = e => {
   if (editing && source.value !== original) { e.preventDefault(); e.returnValue = ""; }
 };

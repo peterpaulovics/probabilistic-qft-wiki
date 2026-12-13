@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://*.workers.dev https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://*.workers.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Probabilistic QFT Wiki</title>
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="vendor/temml.css">
@@ -13,6 +13,7 @@
   <script defer src="vendor/purify.min.js"></script>
   <script defer src="vendor/temml.min.js"></script>
   <script defer src="render.js"></script>
+  <script defer src="identity.js"></script>
   <script defer src="config.js"></script>
   <script defer src="wiki.js"></script>
 </head>
@@ -20,7 +21,7 @@
   <header>
     <div class="bar">
       <a class="brand" href="./"><img src="mark.svg" width="36" height="36" alt="">Probabilistic QFT Wiki</a>
-      <a class="discussion" href="https://probabilistic-qft.zulipchat.com/" target="_blank" rel="noopener">Zulip ↗</a>
+      <a class="discussion" href="https://probabilistic-qft.zulipchat.com/" target="_blank" rel="noopener">Zulip</a>
       <button id="edit" class="primary" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4m-16 12 1-5L17 3a2.83 2.83 0 0 1 4 4L8 20Z"/></svg>Edit<span class="wide"> page</span></button>
       <button id="closeEdit" hidden>Close</button>
       <button id="publish" class="primary" hidden>Save</button>
@@ -30,7 +31,7 @@
     <aside>
       <div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" aria-label="Search this wiki" placeholder="Find in wiki"><kbd>/</kbd></div>
       <details id="outline" open><summary>Contents</summary><nav aria-label="Contents"></nav></details>
-      <div class="foot"><a href="https://github.com/peterpaulovics/probabilistic-qft-wiki/commits/main/docs/wiki.md" rel="noopener" target="_blank">Revision history ↗</a><a href="wiki.md" download>Download Markdown ↓</a></div>
+      <div class="foot"><a href="https://github.com/peterpaulovics/probabilistic-qft-wiki/commits/main/docs/wiki.md" rel="noopener" target="_blank">Revision history</a><a href="wiki.md" download>Download Markdown</a></div>
     </aside>
     <article id="paper" class="markdown">Loading the catalogue…</article>
   </main>
@@ -50,12 +51,12 @@
       </div>
     </div>
     <div id="panes"><textarea id="source" aria-label="Markdown source" spellcheck="false"></textarea><article class="markdown" id="preview" aria-label="Live preview"></article></div>
-    <footer><span id="status" role="status"></span><button id="download">Download draft</button><button id="logout">Sign out</button></footer>
+    <footer><span id="status" role="status"></span><button id="download">Download draft</button><button id="logout">Forget browser</button></footer>
   </div>
   <dialog aria-labelledby="modalTitle">
     <button id="dismiss" aria-label="Close dialog">×</button>
     <h2 id="modalTitle"></h2>
-    <form><div id="prompt"></div><div id="challenge"></div>
+    <form><div id="prompt"></div>
       <p id="error" role="alert"></p>
       <div class="actions"><button type="button" id="alternative" hidden></button><button class="primary" id="submit"></button></div>
     </form>

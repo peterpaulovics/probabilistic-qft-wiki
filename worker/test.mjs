@@ -1,3 +1,5 @@
+import {readFileSync} from "node:fs";
+import vm from "node:vm";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {DatabaseSync} from "node:sqlite";
@@ -8,12 +10,11 @@ const origin="https://peterpaulovics.github.io";
 const {privateKey, publicKey}=generateKeyPairSync("rsa",{modulusLength:2048});
 const version="a".repeat(40);
 const env={
-  ZULIP_BOT_EMAIL:"test",ZULIP_API_KEY:"secret",TURNSTILE_SITE_KEY:"key",
-  TURNSTILE_SECRET:"secret",GITHUB_APP_ID:"123",
+  GITHUB_APP_ID:"123",
   GITHUB_PRIVATE_KEY:privateKey.export({type:"pkcs1",format:"pem"})
 };
 
-function setup() {
+async function setup() {
   const db=new DatabaseSync(":memory:");
   const storage={
     sql:{exec(sql,...params){const rows=db.prepare(sql).all(...params);return {toArray:()=>rows};}},
@@ -21,22 +22,14 @@ function setup() {
   };
   const gate=new WikiAccess({storage},env);
   env.ACCESS={get:()=>gate,idFromName:()=>"wiki"};
-  const user={user_id:42,is_bot:false,is_guest:false,is_active:true,is_imported_stub:false,role:400};
-  const calls={writes:[],messages:[],user,db,badStatus:false};
+  const tab=browser();
+  const editor=await tab.get();
+  const calls={writes:[],db,editor,tab,allowed:[editor.id]};
   global.fetch=async (url,options)=>{
     const u=new URL(url);
     const path=u.pathname;
     const json=data=>Response.json(data);
     switch (u.host) {
-      case "probabilistic-qft.zulipchat.com":
-        if(path==="/api/v1/users/42") return calls.badStatus ? new Response("",{status:500}) : json({result:"success",user});
-        assert.equal(path,"/api/v1/messages");
-        assert.equal(options.body.get("to"),"[42]");
-        assert.equal(options.body.get("type"),"direct");
-        calls.messages.push(options.body.get("content").match(/\*\*(\d{8})\*\*/)[1]);
-        return json({result:"success"});
-      case "challenges.cloudflare.com":
-        return json({success:!calls.failChallenge,hostname:calls.host||"peterpaulovics.github.io",action:options.body.get("response")});
       case "api.github.com": {
         const base="/repos/peterpaulovics/probabilistic-qft-wiki";
         if(path===base+"/installation"){
@@ -47,6 +40,12 @@ function setup() {
         if(path==="/app/installations/42/access_tokens"){
           assert.deepEqual(JSON.parse(options.body),{repository_ids:[1495289844],permissions:{contents:"write"}});
           return json({token:"installed",expires_at:new Date(Date.now()+3600000).toISOString()});
+        }
+        if(path===base+"/contents/docs/editors.txt"){
+          assert.equal(u.search,"?ref=main");
+          assert.equal(options.method,"GET");
+          if (calls.fail) return new Response("",{status:500});
+          return json({type:"file",encoding:"base64",content:Buffer.from(calls.allowed.join("\n")).toString("base64")});
         }
         assert.equal(path,base+"/contents/docs/wiki.md");
         assert.equal(options.headers.Authorization,"Bearer installed");
@@ -62,86 +61,108 @@ function setup() {
   };
   calls.request=async(path,data={},status=200,headers={})=>{
     const req=new Request("https://wiki.example/"+path,{method:"POST",
-      headers:{Origin:origin,"Content-Type":"application/json",Authorization:"Bearer "+calls.session,...headers},
+      headers:{Origin:origin,"Content-Type":"application/json",...headers},
       body:JSON.stringify(data)});
     const response=await worker.fetch(req,env);
     const payload=await response.json();
     assert.equal(response.status,status,JSON.stringify(payload));
     return payload;
   };
-  calls.start=()=>calls.request("start",{id:42,proof:"signin"});
-  calls.login=async()=>{
-    const {challenge}=await calls.start();
-    const code=calls.messages.at(-1);
-    const {session}=await calls.request("verify",{challenge,code});
-    calls.session=session;
-    return {challenge,code};
-  };
+  calls.send=async(path,data={},status=200)=>calls.request(path,await editor.sign(path,data),status);
   return calls;
 }
-const edit={sha:version,text:"# Test π",proof:"publish",summary:"Fix proof",id:9,path:"README.md",branch:"elsewhere"};
 
-test("one-use login, read, write only the catalogue, reject stale revisions, revoke on logout",async()=>{
-  const t=setup();
-  const proof=await t.login();
-  await t.request("verify",proof,403);
-  assert.deepEqual(await t.request("read"),{text:"Hi",sha:version});
-  await t.request("save",edit);
-  await t.request("save",{...edit,sha:"c".repeat(40)},409);
-  assert.deepEqual(t.writes,[{message:"QFT wiki · Zulip 42 — Fix proof",branch:"main",sha:version,content:Buffer.from(edit.text).toString("base64")}]);
-  await t.request("logout");
-  await t.request("save",edit,401);
+// Use the actual browser signing code with a memory substitute for IndexedDB.
+function browser() {
+  const script=readFileSync(new URL("../docs/identity.js",import.meta.url),"utf8");
+  const memory=new Map();
+  const db={close(){},transaction(){
+    const tx={objectStore:()=>({
+      get(key){
+        const req={result:memory.get(key)};
+        queueMicrotask(()=>{req.onsuccess();tx.oncomplete();});
+        return req;
+      },
+      add(value,key){memory.set(key,structuredClone(value));},
+      delete(key){memory.delete(key);queueMicrotask(()=>tx.oncomplete());}
+    })};
+    return tx;
+  }};
+  const indexedDB={open(){
+    const req={result:db};
+    queueMicrotask(()=>req.onsuccess());
+    return req;
+  }};
+  return vm.runInNewContext(script+"\nidentity",{crypto,TextEncoder,indexedDB});
+}
+const edit={sha:version,text:"# Test π",summary:"Fix proof",id:9,path:"docs/editors.txt",branch:"elsewhere"};
+
+test("approved key can open and publish repeatedly without Zulip calls",async()=>{
+  const t=await setup();
+  assert.deepEqual(await t.send("read"),{text:"Hi",sha:version});
+  await t.send("save",edit);
+  await t.send("save",{...edit,text:"Another change"});
+  assert.equal(t.writes.length,2);
+  assert.deepEqual(t.writes[0],{message:"QFT wiki · "+t.editor.id.slice(0,16)+" — Fix proof",branch:"main",sha:version,content:Buffer.from(edit.text).toString("base64")});
 });
-test("no service configuration, unknown origin and anonymous requests fail closed",async()=>{
-  const t=setup();
-  await t.request("read",{},401);
-  await t.request("save",edit,401);
-  await t.request("start",{},403,{Origin:"https://bad.example"});
+test("no secrets, unexpected origin and unsigned requests fail closed",async()=>{
+  const t=await setup();
+  await t.request("read",{},403);
+  await t.request("save",edit,403);
+  await t.request("save",await t.editor.sign("save",edit),403,{Origin:"https://bad.example"});
   const result=await worker.fetch(new Request(origin,{method:"POST",headers:{Origin:origin,"Content-Type":"application/json"}}),{});
   assert.equal(result.status,503);
   assert.equal(t.writes.length,0);
 });
-for (const state of [{is_bot:true},{is_active:false},{is_guest:true},{role:600},{is_imported_stub:true},{user_id:99},{is_bot:undefined}]) {
-  test("denied on sign-in and on subsequent saves with "+Object.keys(state)[0]+"="+Object.values(state)[0],async()=>{
-    const t=setup();
-    await t.login();
-    Object.assign(t.user,state);
-    await t.start();
-    assert.equal(t.messages.length,1);
-    await t.request("save",edit,401);
-    assert.equal(t.writes.length,0);
-  });
-}
-test("wrong, expired and exhausted codes",async()=>{
-  const t=setup();
-  const {challenge}=await t.start();
-  const code=t.messages[0];
-  const wrong=code==="12345678"?"87654321":"12345678";
-  for(let i=0;i<5;i++)await t.request("verify",{challenge,code:wrong},403);
-  await t.request("verify",{challenge,code},403);
-  const next=await t.start();
-  t.db.exec("UPDATE auth SET expires=0");
-  await t.request("verify",{...next,code:t.messages[1]},403);
-});
-test("bot check is mandatory on sign-in and save, and tied to action and site",async()=>{
-  const t=setup();
-  t.host="other.example";
-  await t.request("start",{proof:"signin",id:42},403);
-  t.host="";
-  await t.login();
-  await t.request("save",{...edit,proof:"signin"},403);
-  t.failChallenge=true;
-  await t.request("save",edit,403);
+test("a copied fingerprint cannot grant another browser access",async()=>{
+  const t=await setup();
+  const other=await browser().get();
+  const signed=await other.sign("save",edit);
+  await t.request("save",{...signed,id:t.editor.id},403);
+  await t.request("save",{...signed,key:(await t.editor.sign("read",{})).key},403);
   assert.equal(t.writes.length,0);
 });
-test("failed upstream, expired session and rate limiting",async()=>{
-  const t=setup();
-  await t.login();
-  await t.start();await t.start();
-  await t.request("start",{id:42,proof:"signin"},429);
-  t.badStatus=true;
-  await t.request("save",edit,503);
-  t.db.exec("UPDATE auth SET expires=0");
-  await t.request("save",edit,401);
+test("revocation takes effect between opening and publishing",async()=>{
+  const t=await setup();
+  await t.send("read");
+  t.allowed=["# "+t.editor.id,t.editor.id+"extra"];
+  await t.send("save",edit,403);
+  await t.send("read",{},403);
   assert.equal(t.writes.length,0);
+});
+test("deleting the browser key requires new approval",async()=>{
+  const t=await setup();
+  await t.tab.forget();
+  const next=await t.tab.get();
+  assert.notEqual(next.id,t.editor.id);
+  await t.request("save",await next.sign("save",edit),403);
+});
+test("changed or replayed signatures cannot publish",async()=>{
+  const t=await setup();
+  const signed=await t.editor.sign("save",edit);
+  await t.request("save",{...signed,payload:signed.payload.replace("Test","Changed")},403);
+  await t.request("save",signed);
+  await t.request("save",signed,403);
+  await t.request("save",await t.editor.sign("read",edit),400);
+  assert.equal(t.writes.length,1);
+});
+test("rejected when the approvals file is unavailable",async()=>{
+  const t=await setup();
+  t.fail=true;
+  await t.send("save",edit,503);
+  assert.equal(t.writes.length,0);
+});
+test("stale, invalid and oversized changes cannot overwrite the wiki",async()=>{
+  const t=await setup();
+  await t.send("save",{...edit,sha:"c".repeat(40)},409);
+  await t.send("save",{...edit,sha:"invalid"},400);
+  await t.send("save",{...edit,text:""},400);
+  await t.send("save",{...edit,text:"x".repeat(180001)},413);
+  assert.equal(t.writes.length,0);
+});
+test("rate limits apply to approved editors",async()=>{
+  const t=await setup();
+  for(let n=0;n<15;n++) await t.send("save",edit);
+  await t.send("save",edit,429);
+  assert.equal(t.writes.length,15);
 });

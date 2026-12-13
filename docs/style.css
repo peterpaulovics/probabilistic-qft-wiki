@@ -113,3 +113,7 @@ nav a.with-topics{grid-column:1}
 nav button{grid-column:2;background:transparent;border:none;font-size:19px;color:var(--muted);padding:0 6px}
 nav button[aria-expanded=true]{transform:rotate(90deg)}
 .topics a{font-size:13px;padding:6px 6px 6px 23px;color:var(--muted)}
+
+#verification{padding:10px 12px;width:100%;font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;resize:vertical;border-radius:6px;border:1px solid var(--rule);background:#f6f9fa}
+dialog .notice{font-size:13px;border-left:3px solid var(--accent);padding-left:12px}
+.actions{flex-wrap:wrap}
