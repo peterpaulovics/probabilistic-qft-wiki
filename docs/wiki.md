@@ -78,6 +78,10 @@ Status: [slop and Lean](https://github.com/openai/math) *(more specific link nee
 
 ...
 
+# 4d QED
+
+- Triviality of 4D QED on a torus, with sufficiently small bare charge: [slop](https://github.com/jiwoonGit/standard_model). The infinite-volume limit remains open. Trajectories with growing bare charge also need to be constructed.
+
 # 2d sine-Gordon
 
 ## Mass gap up to $8\pi$
