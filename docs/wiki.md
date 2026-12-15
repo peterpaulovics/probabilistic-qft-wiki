@@ -20,7 +20,7 @@ Results:
 - universality of bulk spin correlations in 2d
 
 ## E8 symmetry and Zamolodchikov conjecture
-(https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Exceptional%20E8%20Lie%20symmetry%20in%20the%202d%20Ising%20model)
+[slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Exceptional%20E8%20Lie%20symmetry%20in%20the%202d%20Ising%20model)
 
 # XY model
 
@@ -100,11 +100,10 @@ Status: [slop and Lean](https://bitbucket.org/rolandb/radu-lean)
 
 ## Integrability
 
-Status: [slop]
-(https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Integrability%20of%20the%20Sinh-%20and%20Sine-Gordon%20models)
+Status: [slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Integrability%20of%20the%20Sinh-%20and%20Sine-Gordon%20models)
 
 ## Teschner conjecture/spectrum
-(https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Spectrum%20of%20Sinh-Gordon%20and%20Sine-Gordon%20on%20the%20infinite%20cylinder)
+[slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Spectrum%20of%20Sinh-Gordon%20and%20Sine-Gordon%20on%20the%20infinite%20cylinder)
 
 
 # 2d sinh-Gordon
@@ -117,11 +116,10 @@ Status: [slop and human writeup in progress](https://github.com/chrjuwebb/critic
 
 Status: [partial slop](https://github.com/chrjuwebb/criticalshG)
 
-Status: [slop]
-(https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Integrability%20of%20the%20Sinh-%20and%20Sine-Gordon%20models)
+Status: [slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Integrability%20of%20the%20Sinh-%20and%20Sine-Gordon%20models)
 
 ## Teschner conjecture/spectrum
-(https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Spectrum%20of%20Sinh-Gordon%20and%20Sine-Gordon%20on%20the%20infinite%20cylinder)
+[slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Spectrum%20of%20Sinh-Gordon%20and%20Sine-Gordon%20on%20the%20infinite%20cylinder)
 
 # Hyperbolic sigma models
 
@@ -135,5 +133,5 @@ Status: [slop]
 
 # Uncategorized results
 
-Integrability of Affine Toda models
-(https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Integrability%20of%20Affine%20Toda%20models)
+Integrability of Affine Toda models:
+[slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Integrability%20of%20Affine%20Toda%20models)
