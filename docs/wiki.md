@@ -16,13 +16,11 @@ Coordination and discussion on [QFT Zulip](https://probabilistic-qft.zulipchat.c
 Status: slop
 
 Results:
-- IRB
-- continuity in 3d
-- triviality in 4d
-- continuity n 2d
-- 1/n exponent for boundary correlations in 2d
+- IRB for finite range models in d\geq 3
 - universality of bulk spin correlations in 2d
-- lots of results for Blume-Capel
+
+## E8 symmetry and Zamolodchikov conjecture
+(https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Exceptional%20E8%20Lie%20symmetry%20in%20the%202d%20Ising%20model)
 
 # XY model
 
@@ -102,7 +100,11 @@ Status: [slop and Lean](https://bitbucket.org/rolandb/radu-lean)
 
 ## Integrability
 
-Status: partial slop
+Status: [slop]
+(https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Integrability%20of%20the%20Sinh-%20and%20Sine-Gordon%20models)
+
+## Teschner conjecture/spectrum
+(https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Spectrum%20of%20Sinh-Gordon%20and%20Sine-Gordon%20on%20the%20infinite%20cylinder)
 
 
 # 2d sinh-Gordon
@@ -114,6 +116,12 @@ Status: [slop and human writeup in progress](https://github.com/chrjuwebb/critic
 ## Integrability
 
 Status: [partial slop](https://github.com/chrjuwebb/criticalshG)
+
+Status: [slop]
+(https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Integrability%20of%20the%20Sinh-%20and%20Sine-Gordon%20models)
+
+## Teschner conjecture/spectrum
+(https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Spectrum%20of%20Sinh-Gordon%20and%20Sine-Gordon%20on%20the%20infinite%20cylinder)
 
 # Hyperbolic sigma models
 
@@ -127,4 +135,5 @@ Status: [partial slop](https://github.com/chrjuwebb/criticalshG)
 
 # Uncategorized results
 
-...
+Integrability of Affine Toda models
+(https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Integrability%20of%20Affine%20Toda%20models)
