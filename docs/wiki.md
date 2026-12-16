@@ -18,6 +18,7 @@ Status: slop
 Results:
 - IRB for finite range models in d\geq 3
 - universality of bulk spin correlations in 2d
+- 2-point correlation function in 4d: [slop](https://github.com/jiwoonGit/ising_phi4/tree/main/fractional_spread_out_ising_rg) Scaling limit remains to be proved.
 
 ## E8 symmetry and Zamolodchikov conjecture
 [slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Exceptional%20E8%20Lie%20symmetry%20in%20the%202d%20Ising%20model)
