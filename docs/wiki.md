@@ -11,6 +11,10 @@ Coordination and discussion on [QFT Zulip](https://probabilistic-qft.zulipchat.c
 
 # Ising model
 
+## Scaling limit and conformal invariance in 3d
+
+[slop](https://hexagonmath.org/2612.01421v1), [partial Lean](https://github.com/tzu-chen/ising-fourth-cumulant), [slop](https://hexagonmath.org/2612.02172v1) and [slop](https://hexagonmath.org/2612.02399v1).
+
 ## Finite range Ising model
 
 Status: slop
