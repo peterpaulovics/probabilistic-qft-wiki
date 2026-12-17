@@ -140,6 +140,10 @@ Status: [slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/In
 
 ## Higher spin models
 
+- n-arboreal gas representation 
+- Exponential decay of correlations in 2d for $H^{2|2n}$ with $n\geq 3$ via random Schroedinger representation 
+
+
 # Uncategorized results
 
 Integrability of Affine Toda models:
