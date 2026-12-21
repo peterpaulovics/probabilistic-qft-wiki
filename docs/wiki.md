@@ -80,14 +80,20 @@ Status: [slop and Lean](https://github.com/openai/math) *(more specific link nee
 - [Github](https://github.com/bauerscr/nlsm)
 
 # 4d YM
-
-- [OAI slop and Lean](https://github.com/yang-mills-group/submissions)
-- [Anthropic slop](https://...)
+Different accounts:
+- [OAI slop and Lean](https://github.com/yang-mills-group/submissions). 
+- [Sussman-Alpoge slop](https://github.com/ethanwsussman/Yang--Mills-LLM-experiment)
+- [Wilson loops slop](https://github.com/MathePhysics/4D_Wilson_Loop_RG)
 - ...
 
-# 3d YM
+Independent informalizations of the OpenAI result: 
+- [Humanise Yang-Mills](https://github.com/hairer/humanise-yang-mills)
+- [Yang-Mills informalization](https://github.com/scottnarmstrong/yang-mills-informalization)
 
-...
+# 3d YM
+- SU(2) on the torus: [slop](https://github.com/pmaronow/3d-ym-torus). See the 5 Hexagon links in the readme to the output slop.
+- Approach via forward-backward SDEs: SU(N) on torus [slop](https://stochfields.github.io/stochfieldsopedia/yang-mills-3d.html)
+- ...
 
 # 4d QED
 
