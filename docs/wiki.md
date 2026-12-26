@@ -140,6 +140,9 @@ Status: [slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/In
 ## Teschner conjecture/spectrum
 [slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Spectrum%20of%20Sinh-Gordon%20and%20Sine-Gordon%20on%20the%20infinite%20cylinder)
 
+# 3d $\phi^4$
+Results on the Hamiltonian construction: [slop](https://github.com/Terinuva/General-QFT-Results-Slop)
+
 # Hyperbolic sigma models
 
 ## Arboreal gas
