@@ -93,7 +93,7 @@ Independent informalizations of the OpenAI result:
 # 3d YM
 - SU(2) on the torus: [slop](https://github.com/pmaronow/3d-ym-torus). See the 5 Hexagon links in the readme to the output slop.
 - Approach via forward-backward SDEs: SU(N) on torus [slop](https://stochfields.github.io/stochfieldsopedia/yang-mills-3d.html)
-- ...
+- Multiple results (not just 3d): [slop](https://github.com/rn9801/Yang-Mills-Slop)
 
 # 4d QED
 
