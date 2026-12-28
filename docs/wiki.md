@@ -15,17 +15,17 @@ Coordination and discussion on [QFT Zulip](https://probabilistic-qft.zulipchat.c
 
 # Ising and $\phi^4$ models
 
-##  ▶ Ising model
+## ■ Ising model
 
-### Dynamical universality in 2d
+### ▶ Dynamical universality in 2d
 
 Status: [slop](https://github.com/hbchen-math/ising-fixed-point) (human verification in progress)
 
-### Scaling limit and conformal invariance in 3d
+### ▶ Scaling limit and conformal invariance in 3d
 
 [slop](https://hexagonmath.org/2612.01421v1), [partial Lean](https://github.com/tzu-chen/ising-fourth-cumulant), [slop](https://hexagonmath.org/2612.02172v1) and [slop](https://hexagonmath.org/2612.02399v1).
 
-### Finite range Ising model
+### ▶ Finite range Ising model
 
 Status: slop
 
@@ -34,57 +34,57 @@ Results:
 - universality of bulk spin correlations in 2d
 - 2-point correlation function in 4d: [slop](https://github.com/jiwoonGit/ising_phi4/tree/main/fractional_spread_out_ising_rg) Scaling limit remains to be proved.
 
-### E8 symmetry and Zamolodchikov conjecture
+### ▶ E8 symmetry and Zamolodchikov conjecture
 [slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Exceptional%20E8%20Lie%20symmetry%20in%20the%202d%20Ising%20model)
 
-##  ▶ 3d $\phi^4$
+## ■ 3d $\phi^4$
 Results on the Hamiltonian construction: [slop](https://github.com/Terinuva/General-QFT-Results-Slop)
 
 # Classical O(n) models ($n\ge 2$) 
 
-## Lee-Yang theorem for all n
+## ■ Lee-Yang theorem for all n
 
 Status: [slop](https://hexagonmath.org/2612.05780v2)
 
-## Second Griffiths inequality
+## ■ Second Griffiths inequality
 
 Status: open
 
 Attempt slops: ...
 
-## ▶ XY model
+## ■ XY model
 
-### GFF for Discrete Gaussian and other height functions in full high temperature phase
+### ▶ GFF for Discrete Gaussian and other height functions in full high-temperature phase
 
 Status: [OAI slop](https://github.com/openai/math/blob/main/preprints/BKT-universality-for-height-and-planar-spin-fields-September-24-2026/paper.pdf)
 
-### Critical spin correlation exponent
+### ▶ Critical spin correlation exponent
 
 Status: [OAI slop](https://github.com/openai/math/blob/main/preprints/The-critical-correlation-exponent-of-the-planar-XY-model-September-24-2026/paper.pdf)
 
-### Essential singularity for mass of XY
+### ▶ Essential singularity for mass of XY
 
 Status: [OAI slop](https://github.com/openai/math/blob/main/preprints/Essential-Singularity-of-the-Correlation-Length-in-the-Planar-XY-Model-October-5-2026/paper.pdf)
 
 # Blume-Capel model
 
-## ▶ Exponential decay in the ordered phase
+## ■ Exponential decay in the ordered phase
 
 Status: [slop](https://hexagonmath.org/2612.06288v1)
 
 # 2d NLSM (compact symmetric target)
 
-## ▶ Exponential decay on lattice
+## ■ Exponential decay on lattice
 
-### Noncommutative Mermin-Wagner version
+### ▶ Noncommutative Mermin-Wagner version
 
 Status: [slop and Lean](https://github.com/openai/math) *(more specific link needed)*
 
-### Stiffness renormalization version
+### ▶ Stiffness renormalization version
 
 - Section 2 of ...
 
-## ▶ Digestion
+## ■ Digestion
 
 - Coordinated in NLSM channel on [Zulip](https://probabilistic-qft.zulipchat.com/).
 - Weekly online meetings: Mondays 4pm Amsterdam time; Zoom link in Zulip channel.
@@ -92,7 +92,7 @@ Status: [slop and Lean](https://github.com/openai/math) *(more specific link nee
 
 # YM
 
-## ▶ 4d YM
+## ■ 4d YM
 Different accounts:
 - OpenAI: [slop and Lean](https://github.com/yang-mills-group/submissions). 
 - Sussman-Alpoge: [slop](https://github.com/ethanwsussman/Yang--Mills-LLM-experiment)
@@ -103,7 +103,7 @@ Independent informalizations of the OpenAI result:
 - [Humanise Yang-Mills](https://github.com/hairer/humanise-yang-mills)
 - [Yang-Mills informalization](https://github.com/scottnarmstrong/yang-mills-informalization)
 
-## ▶ 3d YM
+## ■ 3d YM
 - SU(2) on the torus: [slop](https://github.com/pmaronow/3d-ym-torus). See the 5 Hexagon links in the readme to the output slop.
 - Approach via forward-backward SDEs: SU(N) on torus [slop](https://stochfields.github.io/stochfieldsopedia/yang-mills-3d.html)
 - Multiple results (not just 3d): [slop](https://github.com/rn9801/Yang-Mills-Slop)
@@ -114,54 +114,54 @@ Independent informalizations of the OpenAI result:
 
 # 2d sine-Gordon
 
-## Mass gap up to $8\pi$
+## ■ Mass gap up to $8\pi$
 
 Status: [slop](https://github.com/bauerscr/sg-slop)
 
-## Marginal continuum limit and mass gap at $8\pi$
+## ■ Marginal continuum limit and mass gap at $8\pi$
 
 Status: [slop](https://arxiv.org/html/2611.29024v1)
 
-## Log-Sobolev inequality for massive sine-Gordon up to $8\pi$
+## ■ Log-Sobolev inequality for massive sine-Gordon up to $8\pi$
 
 Status: [slop](https://arxiv.org/abs/2611.01403) and [Lean](https://bitbucket.org/rolandb/radu-lean)
 
-## Log-Sobolev inequality for lattice sine-Gordon and Discrete Gaussian model
+## ■ Log-Sobolev inequality for lattice sine-Gordon and Discrete Gaussian model
 
 Status: [slop and Lean](https://bitbucket.org/rolandb/radu-lean)
 
-## Integrability
+## ■ Integrability
 
 Status: [slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Integrability%20of%20the%20Sinh-%20and%20Sine-Gordon%20models)
 
-## Teschner conjecture/spectrum
+## ■ Teschner conjecture/spectrum
 [slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Spectrum%20of%20Sinh-Gordon%20and%20Sine-Gordon%20on%20the%20infinite%20cylinder)
 
 
 # 2d sinh-Gordon
 
-## Existence of infinite volume model and mass gap for all b>0, freezing for b>1
+## ■ Existence of infinite volume model and mass gap for all b>0, freezing for b>1
 
 Status: [slop and human writeup in progress](https://github.com/chrjuwebb/criticalshG)
 
-## Integrability
+## ■ Integrability
 
 Status: [partial slop](https://github.com/chrjuwebb/criticalshG)
 
 Status: [slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Integrability%20of%20the%20Sinh-%20and%20Sine-Gordon%20models)
 
-## Teschner conjecture/spectrum
+## ■ Teschner conjecture/spectrum
 [slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Spectrum%20of%20Sinh-Gordon%20and%20Sine-Gordon%20on%20the%20infinite%20cylinder)
 
 # Hyperbolic sigma models
 
-## Arboreal gas
+## ■ Arboreal gas
 
 - Continuum limit of finite-volume model in 2d
 - Exponential decay and mixing for lattice model in 2d
 - Mass exponent $e^{-2\pi \beta} < m < e^{-(2\pi/3)\beta}$
 
-## Higher spin models
+## ■ Higher spin models
 
 - n-arboreal gas representation 
 - Exponential decay of correlations in 2d for $H^{2|2n}$ with $n\geq 3$ via random Schroedinger representation 
