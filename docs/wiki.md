@@ -53,7 +53,7 @@ Status: [OAI slop](https://github.com/openai/math/blob/main/preprints/Essential-
 
 ## Lee-Yang theorem for all n
 
-Status: [slop](https://hexagonmath.org/pdf/2612.05780v2)
+Status: [slop](https://hexagonmath.org/2612.05780v2)
 
 ## Second Griffiths inequality
 
