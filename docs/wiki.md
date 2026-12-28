@@ -118,7 +118,7 @@ Independent informalizations of the OpenAI result:
 
 - Status: [slop](https://github.com/yang-mills-group/submissions)
 
-## ■ 4d SU(1)XSU(2)XSU(3)
+## ■ 4d U(1)XSU(2)XSU(3)
 
 - Continuum Electroweak theory coupled to QCD on 4D torus: status [slop](https://github.com/jiwoonGit/standard_model/tree/main/EWc)
 
