@@ -61,6 +61,12 @@ Status: open
 
 Attempt slops: ...
 
+# Blume-Capel model
+
+## Exponential decay in the ordered phase
+
+Status: [slop](https://hexagonmath.org/2612.06288v1)
+
 # 2d NLSM (compact symmetric target)
 
 ## Exponential decay on lattice
