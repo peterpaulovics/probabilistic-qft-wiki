@@ -108,7 +108,17 @@ Independent informalizations of the OpenAI result:
 - Approach via forward-backward SDEs: SU(N) on torus [slop](https://stochfields.github.io/stochfieldsopedia/yang-mills-3d.html)
 - Multiple results (not just 3d): [slop](https://github.com/rn9801/Yang-Mills-Slop)
 
-# 4d QED
+# Particle models
+
+## 4d QCD
+
+- Status: [slop](https://github.com/yang-mills-group/submissions)
+
+## 4d Chiral SU(5)
+
+- Status: [slop](https://github.com/yang-mills-group/submissions)
+
+## 4d QED
 
 - Triviality of 4D QED on a torus, with sufficiently small bare charge: [slop](https://github.com/jiwoonGit/standard_model). The infinite-volume limit remains open. Trajectories with growing bare charge also need to be constructed.
 
