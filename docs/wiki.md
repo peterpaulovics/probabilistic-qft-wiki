@@ -38,7 +38,7 @@ Results:
 [slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Exceptional%20E8%20Lie%20symmetry%20in%20the%202d%20Ising%20model)
 
 ## ■ 3d $\phi^4$
-Results on the Hamiltonian construction: [slop](https://github.com/Terinuva/General-QFT-Results-Slop)
+Results on the Hamiltonian construction: [slop](https://github.com/MathePhysics/General-QFT-Results-Slop/tree/main#results-on-phi4_3)
 
 # Classical O(n) models ($n\ge 2$) 
 
@@ -78,7 +78,7 @@ Status: [slop](https://hexagonmath.org/2612.06288v1)
 
 ### ▶ Noncommutative Mermin-Wagner version
 
-Status: [slop and Lean](https://github.com/openai/math) *(more specific link needed)*
+Status: [slop](https://github.com/openai/math/blob/main/preprints/Exponential-decay-in-two-dimensional-classical-On-models-September-23-2026/paper.pdf) and [Lean](https://github.com/openai/math/tree/main/lean/OAI/Probability/ClassicalON)
 
 ### ▶ Stiffness renormalization version
 
@@ -107,7 +107,7 @@ Independent informalizations of the OpenAI result:
 - SU(2) on the torus: [slop](https://github.com/pmaronow/3d-ym-torus). See the 5 Hexagon links in the readme to the output slop.
 - Approach via forward-backward SDEs: SU(N) on torus [slop](https://stochfields.github.io/stochfieldsopedia/yang-mills-3d.html)
 - Multiple results (not just 3d): [slop](https://github.com/rn9801/Yang-Mills-Slop)
-- Mass gap for model with added Chern-Simons term: [slop](https://github.com/MathePhysics/General-QFT-Results-Slop/tree/main/YMCS_3)
+- Mass gap for model with added Chern-Simons term: [slop](https://github.com/MathePhysics/General-QFT-Results-Slop/tree/main#results-on-yangmillschernsimons_3)
 
 # Particle theories
 
