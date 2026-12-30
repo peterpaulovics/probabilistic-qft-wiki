@@ -23,7 +23,12 @@ Status: [slop](https://github.com/hbchen-math/ising-fixed-point) (human verifica
 
 ### ▶ Scaling limit and conformal invariance in 3d
 
-[slop](https://hexagonmath.org/2612.01421v1), [partial Lean](https://github.com/tzu-chen/ising-fourth-cumulant), [slop](https://hexagonmath.org/2612.02172v1) and [slop](https://hexagonmath.org/2612.02399v1).
+- [slop](https://hexagonmath.org/2612.01421v1), [partial Lean](https://github.com/tzu-chen/ising-fourth-cumulant), [slop](https://hexagonmath.org/2612.02172v1) and [slop](https://hexagonmath.org/2612.02399v1).
+- critical exponents [slop](https://arxiv.org/pdf/2612.27027), [slop](https://hexagonmath.org/pdf/2612.04100v2)
+
+### ▶ 4d critical Ising
+
+- Critical exponents $\eta$ (Theorem 14.1) and $\gamma$ including the logarithmic correction (eq. (1.1)): [slop](https://hexagonmath.org/2612.02821v1)
 
 ### ▶ Finite range Ising model
 
@@ -51,6 +56,10 @@ Status: [slop](https://hexagonmath.org/2612.05780v2)
 Status: open
 
 Attempt slops: ...
+
+## ■ Continuity of magnetisation in $d\ge 3$
+
+- [slop](https://hexagonmath.org/pdf/2612.09108v1), [slop](https://hexagonmath.org/pdf/2612.07648v1)
 
 ## ■ XY model
 
