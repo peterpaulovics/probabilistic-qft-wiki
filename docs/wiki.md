@@ -21,6 +21,8 @@ Coordination and discussion on [QFT Zulip](https://probabilistic-qft.zulipchat.c
 
 Status: [slop](https://github.com/hbchen-math/ising-fixed-point) (human verification in progress)
 
+**Get involved:** *Main contacts:* [Hong-Bin Chen](https://hbchen-math.github.io/), [Fanhao Kong](https://arxiv.org/search/math?query=Kong%2C+Fanhao&searchtype=author), [Shuhan Zhou](https://arxiv.org/search/math?query=Zhou%2C+Shuhan&searchtype=author) • *Help sought:* Discuss with contacts • *How to get involved:* [Email Chen](mailto:hbc236@nyu.edu) • *Notes:* authorship open
+
 ### ▶ Scaling limit and conformal invariance in 3d
 
 - [slop](https://hexagonmath.org/2612.01421v1), [partial Lean](https://github.com/tzu-chen/ising-fourth-cumulant), [slop](https://hexagonmath.org/2612.02172v1) and [slop](https://hexagonmath.org/2612.02399v1).
@@ -41,6 +43,8 @@ Results:
 
 ### ▶ E8 symmetry and Zamolodchikov conjecture
 [slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Exceptional%20E8%20Lie%20symmetry%20in%20the%202d%20Ising%20model)
+
+**Get involved:** *Main contacts:* [Trishen Gunaratnam](https://www.trishen.co.uk/) • *Help sought:* Lean • *How to get involved:* [Email](mailto:trishen.gunaratnam@ucl.ac.uk)
 
 ## ■ 3d $\phi^4$
 Results on the Hamiltonian construction: [slop](https://github.com/MathePhysics/General-QFT-Results-Slop/tree/main#results-on-phi4_3)
@@ -95,9 +99,7 @@ Status: [slop](https://github.com/openai/math/blob/main/preprints/Exponential-de
 
 ## ■ Digestion
 
-- Coordinated in NLSM channel on [Zulip](https://probabilistic-qft.zulipchat.com/).
-- Weekly online meetings: Mondays 4pm Amsterdam time; Zoom link in Zulip channel.
-- [Github](https://github.com/bauerscr/nlsm)
+**Get involved:** *Main contacts:* [Roland Bauerschmidt](https://www.iam.uni-bonn.de/~bauerschmidt/) • *Help sought:* Digestion, exposition • *How to get involved:* [Zulip](https://probabilistic-qft.zulipchat.com/) → NLSM • *Notes:* Meetings: Mondays, 16:00 Amsterdam time · Zoom link in the NLSM channel
 
 # YM
 
@@ -105,16 +107,21 @@ Status: [slop](https://github.com/openai/math/blob/main/preprints/Exponential-de
 Different accounts:
 - OpenAI: [slop and Lean](https://github.com/yang-mills-group/submissions). 
 - Sussman-Alpoge: [slop](https://github.com/ethanwsussman/Yang--Mills-LLM-experiment)
+  - **Get involved:** *Main contacts:* [Ethan Sussman](https://ethanwsussman.github.io/), [Levent Alpöge](https://alpo.ge/) • *Help sought:* Digestion, verification, Lean • *How to get involved:* [Email](mailto:ethan.sussman@northwestern.edu) or [issues](https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/issues) • *Notes:* Shared credit proposed
 - Wilson loops: [slop and partial Lean](https://github.com/MathePhysics/4D_Wilson_Loop_RG)
+  - **Get involved:** *Main contacts:* [Martin Peev](https://www.maths.ox.ac.uk/people/martin.peev), [Akshunna Dogra](https://cmsa.fas.harvard.edu/ss_people/akshunna-dogra/) • *Help sought:* Lean • *How to get involved:* [Issues](https://github.com/MathePhysics/4D_Wilson_Loop_RG/issues) · [PRs](https://github.com/MathePhysics/4D_Wilson_Loop_RG/pulls) · Email [Peev](mailto:martin.peev@maths.ox.ac.uk) or [Dogra](mailto:adogra@mit.edu)
 - ...
 
 Independent informalizations of the OpenAI result: 
 - [Humanise Yang-Mills](https://github.com/hairer/humanise-yang-mills)
+  - **Get involved:** *Main contacts:* [Martin Hairer](https://www.hairer.org/) • *Help sought:* Proofs, exposition • *How to get involved:* [Issue](https://github.com/hairer/humanise-yang-mills/issues) → [PR](https://github.com/hairer/humanise-yang-mills/pulls)
 - [Yang-Mills informalization](https://github.com/scottnarmstrong/yang-mills-informalization)
 
 ## ■ 3d YM
 - SU(2) on the torus: [slop](https://github.com/pmaronow/3d-ym-torus). See the 5 Hexagon links in the readme to the output slop.
+  - **Get involved:** *Main contacts:* [P. M. Aronow](https://ysph.yale.edu/profile/p-aronow/), [Patrick Lopatto](https://lopat.to/index.html) • *Help sought:* Corrections, missing references • *How to get involved:* Contact either author
 - Approach via forward-backward SDEs: SU(N) on torus [slop](https://stochfields.github.io/stochfieldsopedia/yang-mills-3d.html)
+  - **Get involved:** *Main contacts:* [Massimiliano Gubinelli](https://mgubi.org/), [Sarah-Jean Meyer](https://www.maths.ox.ac.uk/people/sarah-jean.meyer) • *Help sought:* Corrections, suggestions • *How to get involved:* [Issues](https://github.com/stochfields/stochfieldsopedia/issues) or [PRs](https://github.com/stochfields/stochfieldsopedia/pulls)
 - Multiple results (not just 3d): [slop](https://github.com/rn9801/Yang-Mills-Slop)
 - Mass gap for model with added Chern-Simons term: [slop](https://github.com/MathePhysics/General-QFT-Results-Slop/tree/main#results-on-yangmillschernsimons_3)
 
@@ -158,8 +165,12 @@ Status: [slop and Lean](https://bitbucket.org/rolandb/radu-lean)
 
 Status: [slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Integrability%20of%20the%20Sinh-%20and%20Sine-Gordon%20models)
 
+**Get involved:** *Main contacts:* [Trishen Gunaratnam](https://www.trishen.co.uk/) • *Help sought:* Lean • *How to get involved:* [Email](mailto:trishen.gunaratnam@ucl.ac.uk)
+
 ## ■ Teschner conjecture/spectrum
 [slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Spectrum%20of%20Sinh-Gordon%20and%20Sine-Gordon%20on%20the%20infinite%20cylinder)
+
+**Get involved:** *Main contacts:* [Trishen Gunaratnam](https://www.trishen.co.uk/) • *Help sought:* Lean • *How to get involved:* [Email](mailto:trishen.gunaratnam@ucl.ac.uk)
 
 
 # 2d sinh-Gordon
@@ -174,8 +185,12 @@ Status: [partial slop](https://github.com/chrjuwebb/criticalshG)
 
 Status: [slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Integrability%20of%20the%20Sinh-%20and%20Sine-Gordon%20models)
 
+**Get involved:** *Main contacts:* [Trishen Gunaratnam](https://www.trishen.co.uk/) • *Help sought:* Lean • *How to get involved:* [Email](mailto:trishen.gunaratnam@ucl.ac.uk)
+
 ## ■ Teschner conjecture/spectrum
 [slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Spectrum%20of%20Sinh-Gordon%20and%20Sine-Gordon%20on%20the%20infinite%20cylinder)
+
+**Get involved:** *Main contacts:* [Trishen Gunaratnam](https://www.trishen.co.uk/) • *Help sought:* Lean • *How to get involved:* [Email](mailto:trishen.gunaratnam@ucl.ac.uk)
 
 # Hyperbolic sigma models
 
@@ -195,3 +210,18 @@ Status: [slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/In
 
 Integrability of Affine Toda models:
 [slop](https://github.com/TrishenGunaratnam/Integrable-qfts/tree/main/Integrability%20of%20Affine%20Toda%20models)
+
+**Get involved:** *Main contacts:* [Trishen Gunaratnam](https://www.trishen.co.uk/) • *Help sought:* Lean • *How to get involved:* [Email](mailto:trishen.gunaratnam@ucl.ac.uk)
+
+# Collaborations and contacts
+
+| Project | Main contacts | Help sought | How to get involved | Notes |
+|---|---|---|---|---|
+| [2d Ising dynamics](https://github.com/hbchen-math/ising-fixed-point) | [Hong-Bin Chen](https://hbchen-math.github.io/), [Fanhao Kong](https://arxiv.org/search/math?query=Kong%2C+Fanhao&searchtype=author), [Shuhan Zhou](https://arxiv.org/search/math?query=Zhou%2C+Shuhan&searchtype=author) | Discuss with contacts | [Email Chen](mailto:hbc236@nyu.edu) | authorship open |
+| [2d O(3) NLSM](https://github.com/bauerscr/nlsm) | [Roland Bauerschmidt](https://www.iam.uni-bonn.de/~bauerschmidt/) | Digestion, exposition | [Zulip](https://probabilistic-qft.zulipchat.com/) → NLSM | Meetings: Mondays, 16:00 Amsterdam time |
+| [Integrable QFTs](https://github.com/TrishenGunaratnam/Integrable-qfts) | [Trishen Gunaratnam](https://www.trishen.co.uk/) | Lean | [Email](mailto:trishen.gunaratnam@ucl.ac.uk) | — |
+| [4d YM via RG](https://github.com/ethanwsussman/Yang--Mills-LLM-experiment#collaboration) | [Ethan Sussman](https://ethanwsussman.github.io/), [Levent Alpöge](https://alpo.ge/) | Digestion, verification, Lean | [Email](mailto:ethan.sussman@northwestern.edu) or [issues](https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/issues) | Shared credit proposed |
+| [4d Wilson loops](https://github.com/MathePhysics/4D_Wilson_Loop_RG) | [Martin Peev](https://www.maths.ox.ac.uk/people/martin.peev), [Akshunna Dogra](https://cmsa.fas.harvard.edu/ss_people/akshunna-dogra/) | Lean | [Issues](https://github.com/MathePhysics/4D_Wilson_Loop_RG/issues) · [PRs](https://github.com/MathePhysics/4D_Wilson_Loop_RG/pulls) · Email [Peev](mailto:martin.peev@maths.ox.ac.uk) or [Dogra](mailto:adogra@mit.edu) | — |
+| [4d YM monograph](https://github.com/hairer/humanise-yang-mills) | [Martin Hairer](https://www.hairer.org/) | Proofs, exposition | [Issue](https://github.com/hairer/humanise-yang-mills/issues) → [PR](https://github.com/hairer/humanise-yang-mills/pulls) | — |
+| [3d SU(N) YM](https://github.com/stochfields/stochfieldsopedia) | [Massimiliano Gubinelli](https://mgubi.org/), [Sarah-Jean Meyer](https://www.maths.ox.ac.uk/people/sarah-jean.meyer) | Corrections, suggestions | [Issues](https://github.com/stochfields/stochfieldsopedia/issues) or [PRs](https://github.com/stochfields/stochfieldsopedia/pulls) | — |
+| [3d SU(2) YM](https://github.com/pmaronow/3d-ym-torus) | [P. M. Aronow](https://ysph.yale.edu/profile/p-aronow/), [Patrick Lopatto](https://lopat.to/index.html) | Corrections, missing references | Contact either author | — |
