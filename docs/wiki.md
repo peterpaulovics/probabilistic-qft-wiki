@@ -98,6 +98,7 @@ Status: [slop](https://github.com/openai/math/blob/main/preprints/Exponential-de
 - Section 2 of ...
 
 ## ■ Digestion
+Status: [Ongoing human writeup](https://github.com/bauerscr/nlsm)
 
 **Get involved:** *Main contacts:* [Roland Bauerschmidt](https://www.iam.uni-bonn.de/~bauerschmidt/) • *Help sought:* Digestion, exposition • *How to get involved:* [Zulip](https://probabilistic-qft.zulipchat.com/) → NLSM • *Notes:* Meetings: Mondays, 16:00 Amsterdam time · Zoom link in the NLSM channel
 
@@ -218,7 +219,7 @@ Integrability of Affine Toda models:
 | Project | Main contacts | Help sought | How to get involved | Notes |
 |---|---|---|---|---|
 | [2d Ising dynamics](https://github.com/hbchen-math/ising-fixed-point) | [Hong-Bin Chen](https://hbchen-math.github.io/), [Fanhao Kong](https://arxiv.org/search/math?query=Kong%2C+Fanhao&searchtype=author), [Shuhan Zhou](https://arxiv.org/search/math?query=Zhou%2C+Shuhan&searchtype=author) | Discuss with contacts | [Email Chen](mailto:hbc236@nyu.edu) | authorship open |
-| [2d O(3) NLSM](https://github.com/bauerscr/nlsm) | [Roland Bauerschmidt](https://www.iam.uni-bonn.de/~bauerschmidt/) | Digestion, exposition | [Zulip](https://probabilistic-qft.zulipchat.com/) → NLSM | Meetings: Mondays, 16:00 Amsterdam time |
+| [2d O(3) NLSM](https://github.com/bauerscr/nlsm) | [Roland Bauerschmidt](https://www.iam.uni-bonn.de/~bauerschmidt/) | Digestion, exposition | [Zulip](https://probabilistic-qft.zulipchat.com/) → NLSM | authorship open. Zoom meetings: Mondays, 16:00 Amsterdam time |
 | [Integrable QFTs](https://github.com/TrishenGunaratnam/Integrable-qfts) | [Trishen Gunaratnam](https://www.trishen.co.uk/) | Lean | [Email](mailto:trishen.gunaratnam@ucl.ac.uk) | — |
 | [4d YM via RG](https://github.com/ethanwsussman/Yang--Mills-LLM-experiment#collaboration) | [Ethan Sussman](https://ethanwsussman.github.io/), [Levent Alpöge](https://alpo.ge/) | Digestion, verification, Lean | [Email](mailto:ethan.sussman@northwestern.edu) or [issues](https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/issues) | Shared credit proposed |
 | [4d Wilson loops](https://github.com/MathePhysics/4D_Wilson_Loop_RG) | [Martin Peev](https://www.maths.ox.ac.uk/people/martin.peev), [Akshunna Dogra](https://cmsa.fas.harvard.edu/ss_people/akshunna-dogra/) | Lean | [Issues](https://github.com/MathePhysics/4D_Wilson_Loop_RG/issues) · [PRs](https://github.com/MathePhysics/4D_Wilson_Loop_RG/pulls) · Email [Peev](mailto:martin.peev@maths.ox.ac.uk) or [Dogra](mailto:adogra@mit.edu) | — |
