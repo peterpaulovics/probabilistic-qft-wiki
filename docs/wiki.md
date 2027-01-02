@@ -7,9 +7,9 @@ List of projects that welcome new collaborators: [Link](https://peterpaulovics.g
 This is a community maintained wiki, meaning **anybody** can edit it, with the green Edit button on the top right. The passcode is in the [QFT Zulip](https://probabilistic-qft.zulipchat.com/) channel. More detailed instructions on how to edit: [link](https://github.com/peterpaulovics/probabilistic-qft-wiki/blob/main/README.md).
 
 Information that should be included:
+- how to get involved in collaboration: who to contact and what kind of contributions are being sought;
 - who is working on or interested in cleaning up what;
-- points that would be particularly useful and interesting to understand;
-- who should interested people contact with questions about the collaboration.
+- points that would be particularly useful and interesting to understand.
 
 Coordination and discussion on [QFT Zulip](https://probabilistic-qft.zulipchat.com/).
 
