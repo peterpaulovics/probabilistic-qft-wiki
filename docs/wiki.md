@@ -1,6 +1,8 @@
 # Scope and contents
 
-This is an overview of slop, Lean, or partially digested proofs of results in lattice models and QFT. 
+This is an overview of slop, Lean, or partially digested proofs of results in lattice models and QFT.
+
+List of projects that welcome new collaborators: [Link](https://peterpaulovics.github.io/probabilistic-qft-wiki/#topic-Collaborations-and-contacts)
 
 This is a community maintained wiki, meaning **anybody** can edit it, with the green Edit button on the top right. The passcode is in the [QFT Zulip](https://probabilistic-qft.zulipchat.com/) channel. More detailed instructions on how to edit: [link](https://github.com/peterpaulovics/probabilistic-qft-wiki/blob/main/README.md).
 
