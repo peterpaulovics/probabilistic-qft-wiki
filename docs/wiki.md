@@ -107,7 +107,7 @@ Status: [Ongoing human writeup](https://github.com/bauerscr/nlsm)
 # YM
 
 ## ■ 4d YM
-Different accounts:
+### ▶ Constructions:
 - OpenAI: [slop and Lean](https://github.com/yang-mills-group/submissions). 
 - Sussman-Alpoge: [slop](https://github.com/ethanwsussman/Yang--Mills-LLM-experiment)
   - **Get involved:** *Main contacts:* [Ethan Sussman](https://ethanwsussman.github.io/), [Levent Alpöge](https://alpo.ge/) • *Help sought:* Digestion, verification, Lean • *How to get involved:* [Email](mailto:ethan.sussman@northwestern.edu) or [issues](https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/issues) • *Notes:* Shared credit proposed
@@ -115,7 +115,7 @@ Different accounts:
   - **Get involved:** *Main contacts:* [Martin Peev](https://www.maths.ox.ac.uk/people/martin.peev), [Akshunna Dogra](https://cmsa.fas.harvard.edu/ss_people/akshunna-dogra/) • *Help sought:* Lean • *How to get involved:* [Issues](https://github.com/MathePhysics/4D_Wilson_Loop_RG/issues) · [PRs](https://github.com/MathePhysics/4D_Wilson_Loop_RG/pulls) · Email [Peev](mailto:martin.peev@maths.ox.ac.uk) or [Dogra](mailto:adogra@mit.edu)
 - ...
 
-Independent informalizations of the OpenAI result: 
+### ▶ Independent informalizations of the OpenAI result: 
 - [Humanise Yang-Mills](https://github.com/hairer/humanise-yang-mills)
   - **Get involved:** *Main contacts:* [Martin Hairer](https://www.hairer.org/) • *Help sought:* Proofs, exposition • *How to get involved:* [Issue](https://github.com/hairer/humanise-yang-mills/issues) → [PR](https://github.com/hairer/humanise-yang-mills/pulls)
 - [Yang-Mills informalization](https://github.com/scottnarmstrong/yang-mills-informalization)
